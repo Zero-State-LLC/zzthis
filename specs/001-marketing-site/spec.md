@@ -28,7 +28,7 @@ As a first-time visitor, I can read what zzThis is, see a handwritten code on an
 
 Acceptance:
 
-1. Home renders the B v1.0 sections in the order in `docs/SPEC.md` Section 3.1b: hero console, featured statement with anatomy and languages, four-card comparison, How it works, Top ways, Field logistics, From photo to action, proposed architecture, More applications, About teaser, and Contact [JEV 2026-10-03].
+1. Home renders the B v1.0 sections in the order in `docs/SPEC.md` Section 3.1b: hero console, featured statement with anatomy and languages, four-card comparison, How it works, Top ways, Field logistics, From photo to action, More applications, About teaser, and Contact [JEV 2026-10-03].
 2. Hero, featured statement, comparison cells, workflow lines, category stories, the founder bio, the Hacker Dojo paragraph, and the anonymous-delivery lines match `docs/SPEC.md` Sections 3.2 to 3.5 character for character [BRIEF] [MICHAEL 2026-10-03 v1.0 change list].
 3. The hero H1 reads "Barcodes made things scannable. zzThis makes things readable-writable - and smart." per Michael's v1.0 change list, with a spaced hyphen and no em dash (Q62, FR-006) [DANNY 2026-10-03, revised: "Fix the em dashes"].
 4. The core workflow shows the lowercase code as text [MICHAEL 2026-10-02].

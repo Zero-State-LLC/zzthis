@@ -478,7 +478,7 @@ Danny accepted direction B, with `docs/redesign-2026-10-03/b-resolver-v1/` as th
 | 5 | Top ways | H.2a |
 | 6 | Field logistics | H.5 |
 | 7 | From photo to action | H.6 |
-| 8 | Proposed architecture, labelled "Proposal, not built." | Section 10, drawn as in the prototype |
+| 8 | (Removed from Home [MICHAEL 2026-12-07].) Proposed architecture, labelled "Proposal, not built." | Section 10, drawn as in the prototype |
 | 9 | More applications | H.7 |
 | 10 | About teaser and contact action | H.8, H.9 |
 
@@ -668,7 +668,7 @@ On Home, the uncertain-reading note and the public-record note from Section 3.3 
 
 #### H.6b Proposed architecture
 
-Home shows Section 10 as a diagram labelled "Proposal, not built." The paragraph is the Section 10.1 rules in one sentence. The node names are the Section 10 diagram labels.
+[MICHAEL 2026-12-07: removed from Home; the component and copy are kept.] Home showed Section 10 as a diagram labelled "Proposal, not built." The paragraph is the Section 10.1 rules in one sentence. The node names are the Section 10 diagram labels.
 
 ```copy
 H2: Proposed architecture
