@@ -10,7 +10,12 @@ One entry per round. Verification is CI on PR #195 unless noted: `CI` (AGENTS.md
 | R2 | `2847685` | One executable edge-cache policy, in the Worker; added the rate-limited assertion | CI green at `068b15d`: Worker suite 423 tests, 100% coverage; the new test ran |
 | R3 | `57d83d8` | Web client error-code map `satisfies` the contract's `ErrorCode` | CI green at `068b15d`. Local tsc 6.0.2: a renamed key fails with TS2353 |
 | R4 | `068b15d` | ESLint import boundaries ([ADR-0001](adr/0001-workspace-dependency-direction.md)) | CI green. Local ESLint 10.1.0 on synthetic files: 4 expected errors, 0 false hits; 0 violations in the real tree |
-| R5 | see PR | Text limits and report reasons come from the contract; Worker test checks its literals | CI on the PR. Local: frontmatter logic typechecks; contract values are 120, 4000, 500, so rendered HTML is unchanged |
+| R5 | `c047e54` | Text limits and report reasons come from the contract; Worker test checks its literals | CI green (including `.astro` formatting and `astro check`). Local: frontmatter logic typechecks; contract values are 120, 4000, 500, so rendered HTML is unchanged |
+| Docs | `703f787` | `docs/architecture/` map, task pool, this log | Docs only |
+
+## Where this stops
+
+The remaining candidates in `task-pool.md` need a decision from their owner (P-01 to P-06) or a session with package-registry access (P-04). The zzThat side is Zero-State-LLC/zzthat#107 (retire `apps/DESIGN-PIN`), which waits for Danny's accept.
 
 ## Session limits
 
