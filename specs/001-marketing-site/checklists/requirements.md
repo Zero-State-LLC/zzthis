@@ -32,7 +32,7 @@ Checked 2026-10-02 against `main` at 40dfa3b and the live site; status rows refr
 | 26, 27 | Lockfile, `pages.yml` shape | Review |
 | 28 | Live after merge | OBSERVED 2026-10-02 after PR #16 |
 | 29 | Copy-only case rule: lowercase codes in site copy, no standalone capital ZZ; photos may show capitals | Automated: `check-dist.mjs` and content tests (T024) |
-| 30 | Flow B follows the v1 grammar test vectors | Automated: `tests/grammar.test.ts` (T029) |
+| 30 | Flow B follows the v1 grammar test vectors | Automated: `packages/zz-core/test/grammar.test.ts` and `vectors.test.ts` (T029; the site's copy of these rows moved there on 2026-12-08) |
 | 31 | No image shows a capital-letter zz mark | Not yet: T030, Q53 |
 
 ## Clarity and consistency

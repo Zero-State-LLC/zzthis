@@ -1,4 +1,4 @@
-import { parseCode, type ParseFailure } from "./grammar";
+import { parseCode, type ParseFailure } from "@zzthis/zz-core/grammar";
 
 // Exact match only. A miss never reveals other codes: no "did you mean",
 // no nearest-code ranking (constitution principle III, issue #12).
