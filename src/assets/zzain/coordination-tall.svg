@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 1010" aria-hidden="true" focusable="false"><defs><marker id="coordination-tall-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--color-accent)"/></marker><marker id="coordination-tall-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--color-rule-strong)"/></marker></defs>
+<rect x="40" y="1" width="300" height="66" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="190" y="28.0" text-anchor="middle" style="font:600 17px var(--font-body);fill:var(--color-ink)">Creator and owner</text>
+<text x="190" y="52.0" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">starts it, directs it, follows it</text>
+<rect x="1" y="92" width="378" height="270" rx="3" style="fill:var(--color-panel);stroke:var(--color-accent);stroke-width:2.5"/>
+<text x="190" y="122.0" text-anchor="middle" style="font:600 22px var(--font-display);fill:var(--color-ink)">zz-agency</text>
+<rect x="130" y="134" width="212" height="25.4" rx="2" style="fill:var(--color-ink)"/>
+<text x="236.0" y="151.4" text-anchor="middle" style="font:500 14.5px var(--font-mono);fill:var(--color-paper)">zz-repair-generator-zz</text>
+<rect x="14" y="180" width="352" height="168" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-accent);stroke-width:1.5"/>
+<text x="230" y="204.0" text-anchor="middle" style="font:600 16px var(--font-body);fill:var(--color-ink)">zz-container: neutral space</text>
+<rect x="28" y="220" width="150" height="114" rx="3" style="fill:var(--color-paper);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="103" y="250.0" text-anchor="middle" style="font:600 17px var(--font-body);fill:var(--color-ink)">zzPage</text>
+<text x="103" y="274.0" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">what people</text>
+<text x="103" y="293.5" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">see and use</text>
+<rect x="202" y="220" width="150" height="114" rx="3" style="fill:var(--color-paper);stroke:var(--color-accent);stroke-width:2.5"/>
+<text x="277" y="250.0" text-anchor="middle" style="font:600 17px var(--font-body);fill:var(--color-accent-ink)">zzAIN AI</text>
+<text x="277" y="272.0" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">finds, asks,</text>
+<text x="277" y="291.5" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">negotiates,</text>
+<text x="277" y="311.0" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">resolves</text>
+<path d="M100 67V216" marker-end="url(#coordination-tall-g)" marker-start="url(#coordination-tall-g)" style="fill:none;stroke:var(--color-rule-strong);stroke-width:2.5"/>
+<path d="M60 362V396" marker-end="url(#coordination-tall-g)" marker-start="url(#coordination-tall-g)" style="fill:none;stroke:var(--color-rule-strong);stroke-width:2.5"/>
+<rect x="1" y="400" width="252" height="86" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-ink);stroke-width:1.5"/>
+<text x="127" y="426.0" text-anchor="middle" style="font:600 16px var(--font-body);fill:var(--color-ink)">Organizational governance</text>
+<text x="127" y="449.0" text-anchor="middle" style="font:400 14.5px var(--font-body);fill:var(--color-ink-2)">set the authority,</text>
+<text x="127" y="467.9" text-anchor="middle" style="font:400 14.5px var(--font-body);fill:var(--color-ink-2)">approve where required</text>
+<path d="M352 300H366V870" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<rect x="1" y="510" width="340" height="126" rx="3" style="fill:var(--color-paper);stroke:var(--color-rule-strong);stroke-width:1.5;stroke-dasharray:7 5"/>
+<text x="12" y="534.0" text-anchor="start" style="font:600 16px var(--font-body);fill:var(--color-ink)">Inventory</text>
+<text x="329" y="534.0" text-anchor="end" style="font:400 14px var(--font-body);fill:var(--color-ink-2)">own rules, own data</text>
+<rect x="12" y="548" width="124" height="76" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="74" y="580.0" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">Stock</text>
+<text x="74" y="599.5" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">records</text>
+<rect x="184" y="548" width="145" height="76" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-accent);stroke-width:1.5"/>
+<text x="256" y="580.0" text-anchor="middle" style="font:600 16px var(--font-body);fill:var(--color-ink)">Its AI</text>
+<text x="256" y="600.8" text-anchor="middle" style="font:600 16px var(--font-body);fill:var(--color-ink)">representative</text>
+<path d="M136 586H182" marker-end="url(#coordination-tall-g)" marker-start="url(#coordination-tall-g)" style="fill:none;stroke:var(--color-rule-strong);stroke-width:2.5"/>
+<path d="M366 586H332" marker-end="url(#coordination-tall-o)" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<rect x="1" y="652" width="340" height="126" rx="3" style="fill:var(--color-paper);stroke:var(--color-rule-strong);stroke-width:1.5;stroke-dasharray:7 5"/>
+<text x="12" y="676.0" text-anchor="start" style="font:600 16px var(--font-body);fill:var(--color-ink)">Logistics</text>
+<text x="329" y="676.0" text-anchor="end" style="font:400 14px var(--font-body);fill:var(--color-ink-2)">own rules, own data</text>
+<rect x="12" y="690" width="124" height="76" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="74" y="722.0" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">Transport,</text>
+<text x="74" y="741.5" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">requisitions</text>
+<rect x="184" y="690" width="145" height="76" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-accent);stroke-width:1.5"/>
+<text x="256" y="722.0" text-anchor="middle" style="font:600 16px var(--font-body);fill:var(--color-ink)">Its AI</text>
+<text x="256" y="742.8" text-anchor="middle" style="font:600 16px var(--font-body);fill:var(--color-ink)">representative</text>
+<path d="M136 728H182" marker-end="url(#coordination-tall-g)" marker-start="url(#coordination-tall-g)" style="fill:none;stroke:var(--color-rule-strong);stroke-width:2.5"/>
+<path d="M366 728H332" marker-end="url(#coordination-tall-o)" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<rect x="1" y="794" width="340" height="126" rx="3" style="fill:var(--color-paper);stroke:var(--color-rule-strong);stroke-width:1.5;stroke-dasharray:7 5"/>
+<text x="12" y="818.0" text-anchor="start" style="font:600 16px var(--font-body);fill:var(--color-ink)">Approved supplier</text>
+<text x="329" y="818.0" text-anchor="end" style="font:400 14px var(--font-body);fill:var(--color-ink-2)">own rules, own data</text>
+<rect x="12" y="832" width="124" height="76" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="74" y="864.0" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">Catalog,</text>
+<text x="74" y="883.5" text-anchor="middle" style="font:400 15px var(--font-body);fill:var(--color-ink-2)">lead times</text>
+<rect x="184" y="832" width="145" height="76" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-accent);stroke-width:1.5"/>
+<text x="256" y="864.0" text-anchor="middle" style="font:600 16px var(--font-body);fill:var(--color-ink)">Its AI</text>
+<text x="256" y="884.8" text-anchor="middle" style="font:600 16px var(--font-body);fill:var(--color-ink)">representative</text>
+<path d="M136 870H182" marker-end="url(#coordination-tall-g)" marker-start="url(#coordination-tall-g)" style="fill:none;stroke:var(--color-rule-strong);stroke-width:2.5"/>
+<path d="M366 870H332" marker-end="url(#coordination-tall-o)" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<path d="M4 956H52" marker-end="url(#coordination-tall-o)" marker-start="url(#coordination-tall-o)" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<text x="64" y="961.0" text-anchor="start" style="font:400 14.5px var(--font-body);fill:var(--color-ink-2)">AI to AI: requests, proposals, agreements</text>
+<path d="M4 988H52" marker-end="url(#coordination-tall-g)" marker-start="url(#coordination-tall-g)" style="fill:none;stroke:var(--color-rule-strong);stroke-width:2.5"/>
+<text x="64" y="993.0" text-anchor="start" style="font:400 14.5px var(--font-body);fill:var(--color-ink-2)">Access stays inside each organization</text>
+</svg>

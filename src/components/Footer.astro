@@ -37,7 +37,9 @@ const glyphs: Record<SocialIcon, string> = {
 <footer class="colophon">
   <nav aria-label="Footer">
     {footerItems.map((item) => (
-      <a href={url(item.path)}>{item.label}</a>
+      <a class:list={[{ "is-italic": item.italic }]} href={url(item.path)}>
+        {item.label}
+      </a>
     ))}
   </nav>
   <div class="colophon__social">

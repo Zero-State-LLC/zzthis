@@ -29,11 +29,13 @@ const { fieldLogistics } = workflowsModule;
 describe("navigation and people", () => {
   it("lists nav items in spec order", () => {
     // [MICHAEL 2026-10-08] Demo added between Applications and About.
+    // [MICHAEL 2026-12-07] zzAIN added between About and Contact.
     expect(navItems.map((item) => item.label)).toEqual([
       "How it works",
       "Applications",
       "Demo",
       "About",
+      "zzAIN",
       "Contact",
     ]);
   });
@@ -184,6 +186,7 @@ describe("navigation and people", () => {
       "Applications",
       "Demo",
       "About",
+      "zzAIN",
       "Contact",
     ]);
     expect(demoTitle).toBe("See zzThis in action.");

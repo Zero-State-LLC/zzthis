@@ -228,6 +228,10 @@ kbd {
   text-decoration-color: var(--color-accent);
 }
 
+.is-italic {
+  font-style: italic;
+}
+
 .nav__links.is-open {
   display: flex;
   flex-direction: column;
@@ -280,7 +284,14 @@ kbd {
   }
 }
 
-/* [MICHAEL 2026-10-08] The logo never shrinks (.nav__mark), so five larger
+/* [MICHAEL 2026-12-07] Six menu links need the room on a landscape tablet. */
+@media (min-width: 64rem) and (max-width: 71.99rem) {
+  .pill kbd {
+    display: none;
+  }
+}
+
+/* [MICHAEL 2026-10-08] The logo never shrinks (.nav__mark), so the larger
    menu links cannot squeeze it. */
 @media (min-width: 64rem) {
   .nav__menu {

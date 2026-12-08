@@ -363,7 +363,7 @@ Codes are public identifiers, and authorization stays separate [PRODUCT]. Resear
 
 ### 3.1 Information architecture
 
-**Navigation, in order:** How it works | Applications | Demo | About | Contact [BRIEF] [MICHAEL 2026-10-08]. This is the footer's order; Demo sits between Applications and About, and the `/demo` page marks it as the current page (`aria-current="page"`) [MICHAEL 2026-10-08]. The zzThis logo links to `/` (INFERRED). A theme toggle sits at the end of the nav bar (INFERRED). On viewports narrower than 64rem (1024 px), the nav collapses into a disclosure button labeled "Menu"; from 64rem the full menu shows in one row (INFERRED; checked at 1024 px on 2026-10-08).
+**Navigation, in order:** How it works | Applications | Demo | About | zzAIN | Contact [BRIEF] [MICHAEL 2026-10-08] [MICHAEL 2026-12-07: zzAIN, in italics; `intent/2026-12-07-michael-zzain-page.md`]. This is the footer's order; Demo sits between Applications and About, and the `/demo` page marks it as the current page (`aria-current="page"`) [MICHAEL 2026-10-08]. The zzThis logo links to `/` (INFERRED). A theme toggle sits at the end of the nav bar (INFERRED). On viewports narrower than 64rem (1024 px), the nav collapses into a disclosure button labeled "Menu"; from 64rem the full menu shows in one row (INFERRED; checked at 1024 px on 2026-10-08, and with six links on 2026-12-07).
 
 **Header (2026-10-08).** The header stays 64 px high (`--nav-h`). Menu links are about 30% larger than `--text-sm`: `calc(var(--text-sm) * 1.3)`, about 19.5 px [MICHAEL 2026-10-08: "25 to 33%", header height unchanged]. The logo never shrinks (`.nav__mark { flex-shrink: 0 }`), so the five larger links cannot squeeze it [MICHAEL 2026-10-08]. Source: `intent/2026-10-08-michael-nav-demo.md`.
 
@@ -717,7 +717,7 @@ Link: 1@1000x10.com → mailto:1@1000x10.com
 
 #### Footer (all pages)
 
-Footer: How it works | Applications | Demo | About | Contact, then "1@1000x10.com" [BRIEF] and the words "Patent pending" [MICHAEL 2026-10-02] (Q9 RESOLVED).
+Footer: How it works | Applications | Demo | About | zzAIN | Contact, then "1@1000x10.com" [BRIEF] and the words "Patent pending" [MICHAEL 2026-10-02] (Q9 RESOLVED).
 
 **Social icons (2026-10-08).** Between the page links and the notice, every page shows small, discreet icon links [MICHAEL 2026-10-08] (`intent/2026-10-08-michael-footer-social.md`):
 
@@ -1141,7 +1141,7 @@ package-lock.json
 
 1. `/`, `/how-it-works`, `/applications`, `/about`, `/contact`, and `/demo` (under the configured base, `/` on zzthis.com) build as static HTML and return content. `/technology` does not exist, and no page links to it.
 2. Each page has exactly one `<h1>`, and no heading level is skipped.
-3. The nav shows, in order: How it works, Applications, Demo, About, Contact [MICHAEL 2026-10-08]; on `/demo`, the Demo link carries `aria-current="page"`. The footer shows How it works, Applications, Demo, About, Contact, then "Patent pending" [MICHAEL 2026-10-02], and between the page links and the notice the social icons: X for zzThis, then the zzthat wordmark with zzThat's Discord and Instagram [MICHAEL 2026-10-08]. The header stays 64 px high with the larger menu links, and at 1024 px the full menu shows with the logo at full size and no horizontal overflow [MICHAEL 2026-10-08].
+3. The nav shows, in order: How it works, Applications, Demo, About, zzAIN, Contact [MICHAEL 2026-12-07]; on `/demo`, the Demo link carries `aria-current="page"`. The footer shows How it works, Applications, Demo, About, zzAIN, Contact, then "Patent pending" [MICHAEL 2026-10-02], and between the page links and the notice the social icons: X for zzThis, then the zzthat wordmark with zzThat's Discord and Instagram [MICHAEL 2026-10-08]. The header stays 64 px high with the larger menu links, and at 1024 px the full menu shows with the logo at full size and no horizontal overflow [MICHAEL 2026-10-08].
 4. The hero H1, subline, paragraph, featured statement, comparison cells, workflow lines, and category stories match Sections 3.2–3.4 character for character. This check uses a snapshot test of the content objects.
 5. No rendered copy contains an em dash (U+2014) [MICHAEL 2026-10-02], with no exceptions. The hero headline uses a spaced hyphen: "readable-writable - and smart." (Q62) [DANNY 2026-10-03, revised: "Fix the em dashes"].
 6. The Home section order matches Section 3.1b (direction B v1.0). Field logistics and From photo to action remain the largest image bands on Home.

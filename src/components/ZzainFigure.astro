@@ -1,0 +1,48 @@
+---
+// One diagram in two drawings: wide for desktop, tall for phones.
+interface Props {
+  alt: string;
+  wide: string;
+  tall: string;
+}
+
+const { alt, wide, tall } = Astro.props;
+---
+
+<figure class="zfig">
+  <div role="img" aria-label={alt}>
+    <div class="zfig__wide" set:html={wide} />
+    <div class="zfig__tall" set:html={tall} />
+  </div>
+</figure>
+
+<style>
+  .zfig {
+    margin: var(--space-sm) 0;
+  }
+
+  .zfig :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .zfig__wide {
+    display: none;
+  }
+
+  .zfig__tall {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .zfig__wide {
+      display: block;
+    }
+
+    .zfig__tall {
+      display: none;
+    }
+  }
+</style>
