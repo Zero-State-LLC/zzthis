@@ -1,10 +1,15 @@
 ---
 // Type and resolve (spec 005 Web client, /). Typing only: the first web
 // release has no camera and no microphone.
+import openapi from "../../../../workers/api/src/generated/openapi.json";
 import App from "../layouts/App.astro";
+import type { ReportReason } from "../lib/api.ts";
 import { t, type StringKey } from "../lib/strings.ts";
 
-const reasons: [string, StringKey][] = [
+// Reasons and the note limit are the contract's (ReportRequest).
+const noteMax =
+  openapi.components.schemas.ReportRequest.properties.note.maxLength;
+const reasons: [ReportReason, StringKey][] = [
   ["spam", "report.reason_spam"],
   ["harassment", "report.reason_harassment"],
   ["personal-data", "report.reason_personal_data"],
@@ -57,7 +62,7 @@ const reasons: [string, StringKey][] = [
       <textarea
         id="report-note"
         name="note"
-        maxlength="500"
+        maxlength={noteMax}
         rows="3"
       ></textarea>
       <p id="report-message" class="message" role="alert" hidden></p>
