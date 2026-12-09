@@ -115,7 +115,7 @@ describe("merge", () => {
 describe("lineCrop", () => {
   const full = paper(800, 480);
   it("enlarges small writing and maps words back to the working photo", () => {
-    const look = lineCrop(full.g, full, 2, [10, 20, 110, 40], 4, 3)!;
+    const look = lineCrop(full.g, full, 2, [10, 20, 110, 40], 4, 3);
     expect(look.img.h).toBeGreaterThan(40);
     const [word] = look.back([
       {
@@ -128,11 +128,8 @@ describe("lineCrop", () => {
     expect(word!.line).toBe("T3.1.1.1");
     expect(word!.box.map(Math.round)).toEqual([10, 20, 110, 40]);
   });
-  it("leaves large writing at its size and skips a sliver", () => {
-    expect(lineCrop(full.g, full, 2, [10, 20, 110, 40], 30, 1)!.img.w).toBe(
-      200,
-    );
-    expect(lineCrop(full.g, full, 2, [10, 20, 14, 40], 4, 1)).toBeNull();
+  it("leaves large writing at its size", () => {
+    expect(lineCrop(full.g, full, 2, [10, 20, 110, 40], 30, 1).img.w).toBe(200);
   });
 });
 

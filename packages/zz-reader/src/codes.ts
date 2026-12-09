@@ -1,11 +1,13 @@
 // Codes on a packing list: parsed and checked with zz-core, and demo codes
 // issued with zz-core's issuer from a seeded generator so lists repeat.
-import { verifyCheckWord } from "@zzthis/zz-core/checkword";
+import { type CheckResult, verifyCheckWord } from "@zzthis/zz-core/checkword";
 import { formatCode, parseCode } from "@zzthis/zz-core/grammar";
 import { issueWordCode, type RandomUint32 } from "@zzthis/zz-core/issuer";
 import { loadWordlist, type Wordlist } from "@zzthis/zz-core/wordlist";
 
 export const PROTO_V0: Wordlist = loadWordlist("proto-v0");
+
+type Triple = [number, number, number];
 
 export interface ListedCode {
   readonly canonical: string;
@@ -15,11 +17,9 @@ export interface ListedCode {
   readonly label: string;
 }
 
-export type ListedRefusal =
-  | "not-a-code"
-  | "wrong-length"
-  | "unknown-word"
-  | "check-mismatch";
+// Why a line is not a code: not one at all, or zz-core's check refused it.
+type CheckRefusal = Exclude<CheckResult["result"], "ok">;
+export type ListedRefusal = "not-a-code" | CheckRefusal;
 
 export type ListedParse =
   | { readonly ok: true; readonly code: ListedCode }
@@ -39,14 +39,14 @@ export function parseListedCode(
   }
   const check = verifyCheckWord(parsed.words, list);
   if (check.result !== "ok") return { ok: false, reason: check.result };
-  // the check passed, so every word is on the list
-  const at = (k: number) => list.index.get(parsed.words[k]!)!;
+  // the check passed, so all three words are on the list
+  const indexes = parsed.words.map((w) => list.index.get(w)) as Triple;
   return {
     ok: true,
     code: {
       canonical: formatCode(parsed.words),
       words: parsed.words,
-      indexes: [at(0), at(1), at(2)],
+      indexes,
       label,
     },
   };
@@ -74,7 +74,7 @@ export function issueDemoCodes(
   const out = new Map<string, ListedCode>();
   while (out.size < count) {
     const issued = issueWordCode(list, random);
-    const [a, b, c] = issued.indexes as [number, number, number];
+    const [a, b, c] = issued.indexes as Triple;
     const label = labels[out.size] ?? "";
     out.set(issued.canonical, {
       canonical: issued.canonical,

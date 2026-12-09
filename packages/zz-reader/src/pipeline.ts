@@ -134,14 +134,13 @@ export function lineCrop(
   box: Box,
   charHeight: number,
   id: number,
-): Look | null {
+): Look {
   const c = crop(
     fullBase,
     full.w,
     full.h,
     box.map((v) => v * k) as unknown as Box,
   );
-  if (c.w < 12 || c.h < 8) return null;
   const s = Math.min(4, Math.max(1, 36 / (charHeight * k)), 2400 / c.w);
   const f = s > 1.05 ? s : 1;
   const big: Gray =
@@ -209,7 +208,14 @@ export async function scanPhoto(
   // A second look at each text line the whole-photo read did not settle.
   const full = photo.full ?? photo;
   const fullBase = photo.full ? stretch(photo.full.g) : base;
-  const lines = findTextLines(base, w, h).filter((l) => l.letters >= 12);
+  const k = full.w / w;
+  // Slivers too small to crop (under 12 x 8 full pixels) are not lines.
+  const lines = findTextLines(base, w, h).filter(
+    (l) =>
+      l.letters >= 12 &&
+      (l.box[2] - l.box[0]) * k >= 12 &&
+      (l.box[3] - l.box[1]) * k >= 8,
+  );
   const settled = (box: Box) =>
     all.some(
       (d) =>
@@ -220,15 +226,8 @@ export async function scanPhoto(
     if (done() || n >= o.maxLines) break;
     if (settled(line.box)) continue;
     n += 1;
-    const look = lineCrop(
-      fullBase,
-      full,
-      full.w / w,
-      line.box,
-      line.charHeight,
-      n,
-    );
-    if (look) await run(`line ${n}`, look.img, look.back, 6);
+    const look = lineCrop(fullBase, full, k, line.box, line.charHeight, n);
+    await run(`line ${n}`, look.img, look.back, 6);
   }
   if (o.deep) {
     // turned right: (x, y) went to (h - 1 - y, x)
