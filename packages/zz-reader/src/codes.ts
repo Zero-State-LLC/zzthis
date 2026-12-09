@@ -31,26 +31,22 @@ export function parseListedCode(
   label = "",
   list: Wordlist = PROTO_V0,
 ): ListedParse {
-  const trimmed = text.trim();
-  const marked = /^(zz[- ]|\(zz\))/i.test(trimmed)
-    ? trimmed
-    : `zz-${trimmed}-zz`;
+  const t = text.trim();
+  const marked = /^(zz[- ]|\(zz\))/i.test(t) ? t : `zz-${t}-zz`;
   const parsed = parseCode(marked);
-  if (!parsed.ok || parsed.kind !== "plain")
+  if (!parsed.ok || parsed.kind !== "plain") {
     return { ok: false, reason: "not-a-code" };
+  }
   const check = verifyCheckWord(parsed.words, list);
   if (check.result !== "ok") return { ok: false, reason: check.result };
-  const [a, b, c] = parsed.words.map((w) => list.index.get(w)) as [
-    number,
-    number,
-    number,
-  ];
+  // the check passed, so every word is on the list
+  const at = (k: number) => list.index.get(parsed.words[k]!)!;
   return {
     ok: true,
     code: {
       canonical: formatCode(parsed.words),
       words: parsed.words,
-      indexes: [a, b, c],
+      indexes: [at(0), at(1), at(2)],
       label,
     },
   };
