@@ -2,12 +2,13 @@
 // model the browser uses). Exits 1 on any wrong Accept.
 //
 // Synthetic scenes:  node bench/run.ts --scenes <dir>
+// Real photos:       node bench/run.ts --photos <dir> --truth <photo,code csv> [--list <code[,item] csv>]
 // Options:           --out <report.json>  --jobs <n>  --max-side <px>
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { parseArgs, promisify } from "node:util";
 import { parseListedCode, PROTO_V0, type ListedCode } from "../src/codes.ts";
 import { makeMatcher } from "../src/ocrDistance.ts";
@@ -17,6 +18,9 @@ const exec = promisify(execFile);
 const { values: args } = parseArgs({
   options: {
     scenes: { type: "string" },
+    photos: { type: "string" },
+    truth: { type: "string" },
+    list: { type: "string" },
     out: { type: "string", default: "bench-report.json" },
     jobs: { type: "string", default: "2" },
     "max-side": { type: "string", default: String(MAX_SIDE) },
@@ -38,6 +42,14 @@ function listed(codes: readonly (readonly [string, string])[]): ListedCode[] {
   });
 }
 
+function csvRows(path: string): string[][] {
+  return readFileSync(path, "utf8")
+    .split(/\r?\n/)
+    .slice(1)
+    .filter((l) => l.trim())
+    .map((l) => l.split(",").map((c) => c.trim()));
+}
+
 function sceneJobs(dir: string): Job[] {
   const scenes = JSON.parse(readFileSync(join(dir, "scenes.json"), "utf8")) as {
     name: string;
@@ -52,6 +64,41 @@ function sceneJobs(dir: string): Job[] {
     pgm: async () => readFileSync(join(dir, `${s.name}.pgm`)),
     truth: new Set(s.truth.map((t) => t.code)),
     list: listed(s.packing_list.map((c) => [c, ""] as const)),
+  }));
+}
+
+// Real photos: any format Pillow opens, turned upright by their EXIF tag.
+async function toPgm(path: string): Promise<Buffer> {
+  const out = join(
+    tmpdir(),
+    `zz-bench-${createHash("sha1").update(path).digest("hex")}.pgm`,
+  );
+  await exec("python3", [
+    "-c",
+    "import sys;from PIL import Image,ImageOps;ImageOps.exif_transpose(Image.open(sys.argv[1])).convert('L').save(sys.argv[2])",
+    path,
+    out,
+  ]);
+  return readFileSync(out);
+}
+
+function photoJobs(dir: string, truthCsv: string, listCsv?: string): Job[] {
+  const byPhoto = new Map<string, Set<string>>();
+  for (const [photo, code] of csvRows(truthCsv)) {
+    if (!photo || !code) continue;
+    byPhoto.set(photo, (byPhoto.get(photo) ?? new Set()).add(code));
+  }
+  const list = listCsv
+    ? listed(
+        csvRows(listCsv).map(([c, item]) => [c ?? "", item ?? ""] as const),
+      )
+    : [];
+  return [...byPhoto].map(([photo, truth]) => ({
+    name: basename(photo),
+    set: "real photos",
+    pgm: () => toPgm(join(dir, photo)),
+    truth,
+    list,
   }));
 }
 
@@ -178,9 +225,15 @@ function summary(rows: readonly Row[]) {
   });
 }
 
-const jobs = args.scenes ? sceneJobs(args.scenes) : null;
+const jobs = args.scenes
+  ? sceneJobs(args.scenes)
+  : args.photos && args.truth
+    ? photoJobs(args.photos, args.truth, args.list)
+    : null;
 if (!jobs) {
-  console.error("usage: node bench/run.ts --scenes <dir>");
+  console.error(
+    "usage: node bench/run.ts --scenes <dir> | --photos <dir> --truth <csv> [--list <csv>]",
+  );
   process.exit(2);
 }
 const t0 = Date.now();

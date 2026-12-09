@@ -24,6 +24,24 @@ list: every code on the photo except one, plus two codes that never arrived.
 OCR output is cached by image in `$TMPDIR/zz-bench-tsv`, so a rerun after a
 change to decoding only takes seconds.
 
+## Real photos
+
+For the field bench: a folder of photos and a CSV of the codes on each.
+
+```sh
+node bench/run.ts --photos <dir> --truth truth.csv [--list packing-list.csv]
+```
+
+- `truth.csv`: header row, then `photo,code` with one row per code on a photo
+  (`IMG_0412.jpg,zz-copper-cedar-anchor-zz`). The photo name is relative to `<dir>`.
+- `packing-list.csv` (optional): header row, then `code,item`. Codes that fail the
+  check word are left out.
+- Any format Pillow opens; photos are turned upright by their EXIF tag.
+
+Check: run on the synthetic scenes, `--photos /tmp/bench/scenes --truth
+/tmp/bench/scenes/truth.csv` gives the same totals as `--scenes` (207 read, 4
+taps, 29 missed, 0 wrong on 2026-12-08).
+
 ## Results
 
 2026-12-08. Tesseract 5.3.4 (Leptonica 1.82), Ubuntu's `eng.traineddata`
