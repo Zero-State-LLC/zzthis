@@ -61,9 +61,16 @@ Working photo 1,600 px on the long side.
 | Printed, small and poorly lit |    96 |            65 |           3 |     28 |            0 |
 | Stenciled on cardboard        |    48 |            47 |           0 |      1 |            0 |
 | Marker-style font             |    48 |            48 |           0 |      0 |            0 |
+| Pallet sweep, per photo       |    60 |            60 |           0 |      0 |            0 |
 
 With the packing list, the small and poorly lit set reads 67 with 4 taps and 25
 missed; the other sets do not change. No wrong Accept in either mode.
+
+Pallet sweeps (added the same day, ticket 011): two pallets of 12 cartons,
+printed, stenciled and marker-style in turn, each photographed three times
+(left three columns, right three, whole face from further back). Counting each
+code once per sweep, both sweeps read 12 of 12, with or without the packing
+list. The earlier sets' scenes and results are unchanged by the sweep code.
 
 These are synthetic photos. They say how the pipeline behaves, not how it does
 on real phones, real handwriting, rain, dirt or curved boxes. That is the field

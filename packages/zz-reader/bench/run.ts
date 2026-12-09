@@ -33,6 +33,8 @@ interface Job {
   readonly pgm: () => Promise<Buffer>;
   readonly truth: ReadonlySet<string>;
   readonly list: readonly ListedCode[];
+  // photos of one pallet, scored together as well as one by one
+  readonly sweep?: string;
 }
 
 function listed(codes: readonly (readonly [string, string])[]): ListedCode[] {
@@ -57,13 +59,17 @@ function sceneJobs(dir: string): Job[] {
     hard: boolean;
     truth: { code: string; item: string }[];
     packing_list: string[];
+    sweep?: string;
   }[];
   return scenes.map((s) => ({
     name: s.name,
-    set: `${s.kind}${s.hard ? ", small and poorly lit" : ""}`,
+    set: s.sweep
+      ? "pallet sweep, per photo"
+      : `${s.kind}${s.hard ? ", small and poorly lit" : ""}`,
     pgm: async () => readFileSync(join(dir, `${s.name}.pgm`)),
     truth: new Set(s.truth.map((t) => t.code)),
     list: listed(s.packing_list.map((c) => [c, ""] as const)),
+    ...(s.sweep ? { sweep: s.sweep } : {}),
   }));
 }
 
@@ -159,12 +165,17 @@ async function score(job: Job, withList: boolean) {
     wrongClarify: 0,
     passes: passes.length,
     wrong: [] as string[],
+    sweep: job.sweep ?? null,
+    // truth codes read, with their best band; wrong codes read as Accept
+    found: {} as Record<string, string>,
+    wrongAccepted: [] as string[],
   };
   for (const d of detections) {
     if (d.canonical === null || d.band === "abstain") continue;
     if (!job.truth.has(d.canonical)) {
       if (d.band === "accept") {
         row.wrongAccept += 1;
+        row.wrongAccepted.push(d.canonical);
         row.wrong.push(`${d.canonical} (${d.reason}; OCR saw "${d.raw}")`);
       } else row.wrongClarify += 1;
     } else if (best.get(d.canonical) !== "accept")
@@ -172,6 +183,7 @@ async function score(job: Job, withList: boolean) {
   }
   for (const code of job.truth) {
     const band = best.get(code);
+    if (band) row.found[code] = band;
     if (band === "accept") row.accept += 1;
     else if (band === "clarify") row.clarify += 1;
     else row.missed += 1;
@@ -225,6 +237,32 @@ function summary(rows: readonly Row[]) {
   });
 }
 
+// A sweep counts each code once, from whichever photo read it best.
+function sweeps(rows: readonly Row[], jobs: readonly Job[]) {
+  const names = [...new Set(jobs.flatMap((j) => (j.sweep ? [j.sweep] : [])))];
+  return names.map((sweep) => {
+    const rs = rows.filter((r) => r.sweep === sweep);
+    const truth = new Set(
+      jobs.filter((j) => j.sweep === sweep).flatMap((j) => [...j.truth]),
+    );
+    const bands = rs.flatMap((r) => Object.entries(r.found));
+    const best = (code: string) => {
+      const b = bands.filter(([c]) => c === code).map(([, band]) => band);
+      return b.includes("accept") ? "accept" : b[0];
+    };
+    const got = [...truth].map(best);
+    return {
+      sweep,
+      photos: rs.length,
+      codes: truth.size,
+      accept: got.filter((b) => b === "accept").length,
+      clarify: got.filter((b) => b === "clarify").length,
+      missed: got.filter((b) => b === undefined).length,
+      wrongAccept: new Set(rs.flatMap((r) => r.wrongAccepted)).size,
+    };
+  });
+}
+
 const jobs = args.scenes
   ? sceneJobs(args.scenes)
   : args.photos && args.truth
@@ -247,6 +285,7 @@ const report = {
   maxSide,
   plain: summary(plain),
   withList: summary(withList),
+  sweeps: { plain: sweeps(plain, jobs), withList: sweeps(withList, jobs) },
   ocrCalls,
   seconds: Math.round((Date.now() - t0) / 1000),
   rows: { plain, withList },
@@ -257,6 +296,11 @@ console.table(report.plain);
 if (hasList) {
   console.log("with packing list");
   console.table(report.withList);
+}
+if (report.sweeps.plain.length) {
+  console.log("pallet sweeps, each code once (no list, then with list)");
+  console.table(report.sweeps.plain);
+  if (hasList) console.table(report.sweeps.withList);
 }
 const wrong = [...plain, ...withList].flatMap((r) =>
   r.wrong.map((w) => `${r.name}: ${w}`),
