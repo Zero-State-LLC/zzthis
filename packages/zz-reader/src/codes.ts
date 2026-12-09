@@ -3,9 +3,19 @@
 import { type CheckResult, verifyCheckWord } from "@zzthis/zz-core/checkword";
 import { formatCode, parseCode } from "@zzthis/zz-core/grammar";
 import { issueWordCode, type RandomUint32 } from "@zzthis/zz-core/issuer";
-import { loadWordlist, type Wordlist } from "@zzthis/zz-core/wordlist";
+import {
+  loadWordlist,
+  makeWordlist,
+  type Wordlist,
+} from "@zzthis/zz-core/wordlist";
 
 export const PROTO_V0: Wordlist = loadWordlist("proto-v0");
+
+// A list from a file, one word per line in index order, such as a release
+// candidate under zz-core's wordlists/candidates/ (never bundled).
+export function wordlistFromText(version: string, text: string): Wordlist {
+  return makeWordlist(version, text.trim().split(/\r?\n/));
+}
 
 type Triple = [number, number, number];
 

@@ -4,13 +4,19 @@
 // Synthetic scenes:  node bench/run.ts --scenes <dir>
 // Real photos:       node bench/run.ts --photos <dir> --truth <photo,code csv> [--list <code[,item] csv>]
 // Options:           --out <report.json>  --jobs <n>  --max-side <px>
+//                    --wordlist <list.txt>  read on another list (default proto-v0)
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { parseArgs, promisify } from "node:util";
-import { parseListedCode, PROTO_V0, type ListedCode } from "../src/codes.ts";
+import {
+  parseListedCode,
+  PROTO_V0,
+  wordlistFromText,
+  type ListedCode,
+} from "../src/codes.ts";
 import { makeMatcher } from "../src/ocrDistance.ts";
 import { fitPhoto, MAX_SIDE, scanPhoto, type Engine } from "../src/pipeline.ts";
 
@@ -24,8 +30,15 @@ const { values: args } = parseArgs({
     out: { type: "string", default: "bench-report.json" },
     jobs: { type: "string", default: "2" },
     "max-side": { type: "string", default: String(MAX_SIDE) },
+    wordlist: { type: "string" },
   },
 });
+const LIST = args.wordlist
+  ? wordlistFromText(
+      basename(args.wordlist, ".txt"),
+      readFileSync(args.wordlist, "utf8"),
+    )
+  : PROTO_V0;
 
 interface Job {
   readonly name: string;
@@ -39,7 +52,7 @@ interface Job {
 
 function listed(codes: readonly (readonly [string, string])[]): ListedCode[] {
   return codes.flatMap(([code, item]) => {
-    const r = parseListedCode(code, item);
+    const r = parseListedCode(code, item, LIST);
     return r.ok ? [r.code] : [];
   });
 }
@@ -142,7 +155,7 @@ const ocr: Engine = async (g, w, h, psm) => {
   return stdout;
 };
 
-const matcher = makeMatcher(PROTO_V0);
+const matcher = makeMatcher(LIST);
 const maxSide = Number(args["max-side"]);
 
 async function score(job: Job, withList: boolean) {
@@ -282,6 +295,7 @@ const withList = hasList
   : [];
 const report = {
   date: new Date().toISOString().slice(0, 10),
+  wordlist: LIST.version,
   maxSide,
   plain: summary(plain),
   withList: summary(withList),
