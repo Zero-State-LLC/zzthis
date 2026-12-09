@@ -15,7 +15,15 @@ goes out (marketing copy is Michael's; pitch claims are Danny's).
 
 ## Done when
 
-- [ ] A shared draft linked in the Notes, with every number traced to the bench README or the commercial viability doc
-- [ ] Nothing claimed that the repo does not show
+- [x] A shared draft linked in the Notes, with every number traced to the bench README or the commercial viability doc
+- [x] Nothing claimed that the repo does not show
 
 ## Notes
+
+2026-12-08: draft at https://claude.ai/artifact/P1jNEF8hwBAP3W9ttfPeBR
+("zzThis: one reader, from the supply room to the loading dock"), private to
+Danny's claude.ai account until he shares it. Numbers come from
+`packages/zz-reader/bench/README.md`, zzThat's xtech-emulated summary, and the
+commercial viability doc's sources (GAO-06-366R, Army audit article, SBIR
+topic and award, SAP Store listing). It says what is synthetic. Still Danny's
+and Michael's to approve before it goes to anyone.
