@@ -5,15 +5,20 @@ machine-readable codes.
 This file is the canonical contract for Cursor, Claude, Codex, Grok, and OpenClaw.
 Harness adapters (`CLAUDE.md`, optional `CODEX.md`) only point here.
 
-## Intent
+## Workflow
 
-Read the active intent under [`intent/`](intent/) before editing.
-Specs live in [`specs/`](specs/) (Spec Kit). Do not skip to code.
+Agents work a local backlog without waiting for approval. Details: [`docs/agents/`](docs/agents/).
 
-If the change is non-trivial and no intent exists, draft one from
-[`intent/_TEMPLATE.md`](intent/_TEMPLATE.md) and wait for a human to
-accept it. Trivial docs and chore fixes do not need an intent file.
-See [`intent/README.md`](intent/README.md).
+1. Plan: a PRD at `issues/prd-<slug>.md`: problem, user stories, out of scope.
+2. Tickets: `issues/NNN-<slug>.md`, one vertical slice each, marked `AFK` or `HITL`, with blockers.
+3. Build AFK tickets, one per iteration ([`ralph/prompt.md`](ralph/prompt.md)): test first,
+   run lint, typecheck, test, build, make one commit, move the ticket to `issues/done/`.
+4. Ship: push and open a PR with summary, evidence, and merge risk. A human merges.
+
+HITL tickets wait for their named human; agents prepare them and move on.
+Intent files and the Spec Kit sequence are optional records, not gates.
+Domain words: the Ubiquitous language table in [`specs/DOMAIN-MODEL.md`](specs/DOMAIN-MODEL.md). Specs still describe
+behavior: change the spec in the same PR when behavior changes.
 
 ## Commands
 
@@ -31,10 +36,11 @@ Fill the table from this repo's README or package scripts. Do not invent command
 
 - Do not invent the code format. Encoding rules come from the accepted spec only.
 - Cloudflare is the canonical runtime substrate; GitHub is source/PR/CI. Read `specs/CLOUDFLARE-RUNTIME.md` before adding infrastructure.
-- Human yes (Danny) on production deploy, Cloudflare resource/DNS changes, spend, and legal.
-  Agents do not dispatch production deploys or buy things.
+- HITL (Danny): production deploys, Cloudflare resources and DNS, spend, legal, real
+  customer or Army data, branch protection. Agents do not dispatch production deploys or buy things.
+- HITL (named owner): site copy (Michael); OCR decisions P-1 to P-7 in #189 (Prabu).
 - Do not put secrets, tokens, or live credentials in the tree.
-- Do not invent product behavior the spec does not name.
+- Product behavior comes from a spec or PRD in this repo. Write it there before code.
 
 ## Graft and docs
 
