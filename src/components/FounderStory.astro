@@ -1,0 +1,168 @@
+---
+import { founderStory } from "../content/people";
+
+const { diagram, sections } = founderStory;
+---
+
+<figure class="unity">
+  <div class="unity__goal">
+    <p class="unity__label">{diagram.goal.label}</p>
+    <p class="unity__big">{diagram.goal.title}</p>
+    <p>{diagram.goal.text}</p>
+  </div>
+  <p class="unity__op" aria-hidden="true">
+    ↑
+  </p>
+  <div class="unity__row">
+    <p class="unity__side">{diagram.sides[0]}</p>
+    <div class="unity__space">
+      <p class="unity__title">{diagram.space.title}</p>
+      <p class="unity__label">{diagram.space.label}</p>
+      <p>{diagram.space.text}</p>
+    </div>
+    <p class="unity__side">{diagram.sides[1]}</p>
+  </div>
+  <p class="unity__op" aria-hidden="true">
+    ↑
+  </p>
+  <p class="unity__label">{diagram.baseLabel}</p>
+  <div class="unity__base">
+    {diagram.base.map((item) => (
+      <div>
+        <p class="unity__title">{item.title}</p>
+        <p>{item.text}</p>
+        {"note" in item && <p class="unity__note">{item.note}</p>}
+      </div>
+    ))}
+  </div>
+</figure>
+
+<div class="story">
+  {sections.map((section) => (
+    <section>
+      <h3>{section.heading}</h3>
+      {section.text.map((text) => (
+        <p>{text}</p>
+      ))}
+    </section>
+  ))}
+</div>
+
+<style>
+  .unity {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-md) 0 0;
+    padding: var(--space-md) var(--space-sm);
+    text-align: center;
+    background: var(--color-panel);
+    border: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .unity p {
+    max-width: none;
+    font-size: var(--text-base);
+  }
+
+  .unity .unity__note {
+    font-style: italic;
+    color: var(--color-accent-ink);
+  }
+
+  .unity .unity__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-accent-ink);
+  }
+
+  .unity .unity__big,
+  .unity .unity__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .unity .unity__big {
+    font-size: var(--text-xl);
+  }
+
+  .unity .unity__op {
+    font-size: var(--text-lg);
+    line-height: 1;
+    color: var(--color-accent-ink);
+  }
+
+  .unity__row,
+  .unity__base {
+    display: grid;
+    gap: var(--space-xs);
+    width: 100%;
+    max-width: 860px;
+    margin-inline: auto;
+  }
+
+  .unity__row > *,
+  .unity__base > * {
+    display: grid;
+    gap: var(--space-3xs);
+    align-content: center;
+    padding: var(--space-sm);
+    background: var(--color-paper);
+    border: var(--rule-hair) solid var(--color-rule-strong);
+  }
+
+  .unity__row .unity__side {
+    font-weight: 600;
+    border-style: dashed;
+  }
+
+  .unity__row .unity__space {
+    background: var(--color-accent-wash);
+    border: 2px solid var(--color-accent);
+  }
+
+  .unity__base {
+    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .unity__base::after {
+    content: "↔" / "in symbiosis";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: var(--text-lg);
+    color: var(--color-accent-ink);
+  }
+
+  .story {
+    display: grid;
+    gap: var(--space-md) var(--space-lg);
+    margin-block-start: var(--space-md);
+  }
+
+  .story section {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+  }
+
+  .story h3 {
+    font-size: var(--text-lg);
+  }
+
+  @media (min-width: 48rem) {
+    .unity__row {
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 0;
+    }
+
+    .story {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
