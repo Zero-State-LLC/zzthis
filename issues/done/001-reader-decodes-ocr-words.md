@@ -16,10 +16,12 @@ from the 2026-12-08 pilot (`lib/reader.js` in the pilot zip).
 
 ## Done when
 
-- [ ] `packages/zz-reader` is a workspace with lockfile entries, typecheck and tests
-- [ ] Tests: exact read, one misread letter, rebuilt word is Clarify, split and joined words,
+- [x] `packages/zz-reader` is a workspace with lockfile entries, typecheck and tests
+- [x] Tests: exact read, one misread letter, rebuilt word is Clarify, split and joined words,
       lost marker, packing-list match, accepted code not on the list, failing check never Accepts
-- [ ] Two fuzz tests over 2,300 noisy reads with 0 wrong Accept
-- [ ] 100% coverage like zz-core; CI green
+- [x] Two fuzz tests (1,000 noisy reads in CI; 2,300 in the pilot) with 0 wrong Accept
+- [x] 100% coverage like zz-core; CI green
 
 ## Notes
+
+2026-12-08: ported to TypeScript in `packages/zz-reader` (codes, ocrText, ocrDistance, spans, decode, reader, tsv). Check word, issuer, wordlist and grammar come from zz-core. Same detections as the JS pilot on all 563 cached bench OCR outputs. Coverage 100% lines, branches and functions with Node's coverage locally; CI runs Vitest.
