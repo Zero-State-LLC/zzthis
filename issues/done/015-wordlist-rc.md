@@ -30,7 +30,7 @@ frozen. Never minted from, never bundled.
 - [x] The candidate holds no number word and no radio word, and N is prime and at least 1,000
 - [x] The field kit plans and reads a kit on the candidate
 - [x] Ticket 016 lists what each reviewer decides
-- [ ] CI green
+- [x] CI green
 
 ## Notes
 
