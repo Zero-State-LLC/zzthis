@@ -187,6 +187,31 @@ v1.1 runs this mode on a platform unless a signed PASS receipt for that platform
 
 After Confirm the client resolves the code as it would have from Accept (Client read pipeline step 7). The vectors in [spec 003 `vectors.json`](../003-wordlist-checkword/vectors.json) gain one row for each camera Accept row, marked `confirm_only: true` and expecting Clarify; the existing rows keep their expectations. Adding those rows is the code pull request for RM-065, not this spec change. With a PASS receipt, that platform's camera uses the table above with the receipt's frozen thresholds.
 
+## Batch read (B12 research pilot, 2026-12-08)
+
+Status: research pilot, promoted by operator direction under `specs/SCOPE-GOVERNANCE.md` ([PRD](../../issues/prd-batch-reader.md)). It does not change the v1 or v1.1 capture above: zzThat keeps the Client read pipeline, the Scanner rules and both band tables. Code: `packages/zz-reader`.
+
+A batch read takes one photo of many cartons and reads every code in it, then checks the codes off a packing list held on the device. It differs from the v1 pipeline on purpose:
+
+| v1 pipeline | Batch read pilot |
+|---|---|
+| Payload OCR runs only on the sole or selected marker pair (step 2) | OCR reads the whole photo, then gives every unsettled text line a second look, enlarged from the full-size photo |
+| Wordlist proximity never chooses a pair (step 1) | A misread word is snapped to near list words with lookalike-weighted edits; only triples that pass the check word and the issuer rule (spec 003) are kept |
+| The person picks among candidates (step 7) | Every candidate is shown on the photo at once, banded; nothing is resolved |
+| Engine: platform adapter (Apple Vision, ML Kit or PP-OCR) | Engine: Tesseract in WebAssembly, in the browser, on the device |
+
+Bands, using the names above:
+
+| Band | When | What the person sees |
+|---|---|---|
+| Accept | Every word read exactly and the check word passes; or a few letters fixed (weighted cost at most 1.0, or 1.6 with no rival within 4.0) and no other code within 1.5 (3.0 when OCR confidence is under 35) | A green box and a tick on the packing list |
+| Clarify | A word rebuilt from the other two through the check word; a near code; a near packing-list code; a code read without markers | An orange box; one tap confirms or rejects |
+| Abstain | Code-length text between two-letter markers that no code fits | A red box |
+
+A rebuilt word is never Accept. Confirm-only mode (FR-023) applies unchanged: with it on, every camera Accept is shown as Clarify. With a packing list, each listed code is found, needs a tap, or missing, and an accepted code that is not listed is shown as not on the list. Photos stay on the device; the packing list and results stay in the page until the person copies them.
+
+Evidence so far is synthetic only: on 240 codes in 32 generated pallet photos the pilot read every printed, stenciled and marker-style code and showed no wrong code as Accept; small, poorly lit labels read 65 of 96 with 26 missed. A field bench with real photos and real handwriting is ticket 007.
+
 ## Readings (decided 2026-10-05 by established practice, docs/SPEC.md 9a)
 
 The pre-build audit found that the scanner rules, read literally, could not pair a `zz@name` token, dropped codes inside brackets or before a colon, and read `zz-zz` as two bare marks, and that a `wrong-length` code had no band. Each row records the reading the build uses. They were decided on 2026-10-05 by established practice, each with its sources, as Danny asked on #75. The full rows are in `docs/SPEC.md` Section 9a. None of these readings changes `src/lib/grammar.ts`.
