@@ -1,4 +1,5 @@
 export * from "./codes.ts";
+export * from "./fieldkit.ts";
 export * from "./image.ts";
 export * from "./ocrDistance.ts";
 export * from "./ocrText.ts";

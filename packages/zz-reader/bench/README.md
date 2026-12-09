@@ -42,18 +42,25 @@ Check: run on the synthetic scenes, `--photos /tmp/bench/scenes --truth
 /tmp/bench/scenes/truth.csv` gives the same totals as `--scenes` (207 read, 4
 taps, 29 missed, 0 wrong on 2026-12-08).
 
+## Field kit
+
+`bench/fieldkit.ts` plans a field handwriting kit (stations of surface, tool
+and light, printable sheets, a packing list) and turns photos named after
+their station (`S07-1.jpg`) into `truth.csv` for `--photos`. The protocol is
+in [FIELD.md](FIELD.md).
+
 ## Results
 
 2026-12-08. Tesseract 5.3.4 (Leptonica 1.82), Ubuntu's `eng.traineddata`
 (4.1 MB integer model), Node 22.23, Python 3.13, OpenCV 5.0, Pillow 13.0.
 Working photo 1,600 px on the long side.
 
-| Photo set | Codes | Read (Accept) | Needs a tap | Missed | Wrong Accept |
-|---|---:|---:|---:|---:|---:|
-| Printed labels | 48 | 47 | 1 | 0 | 0 |
-| Printed, small and poorly lit | 96 | 65 | 3 | 28 | 0 |
-| Stenciled on cardboard | 48 | 47 | 0 | 1 | 0 |
-| Marker-style font | 48 | 48 | 0 | 0 | 0 |
+| Photo set                     | Codes | Read (Accept) | Needs a tap | Missed | Wrong Accept |
+| ----------------------------- | ----: | ------------: | ----------: | -----: | -----------: |
+| Printed labels                |    48 |            47 |           1 |      0 |            0 |
+| Printed, small and poorly lit |    96 |            65 |           3 |     28 |            0 |
+| Stenciled on cardboard        |    48 |            47 |           0 |      1 |            0 |
+| Marker-style font             |    48 |            48 |           0 |      0 |            0 |
 
 With the packing list, the small and poorly lit set reads 67 with 4 taps and 25
 missed; the other sets do not change. No wrong Accept in either mode.

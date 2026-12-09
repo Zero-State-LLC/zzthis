@@ -1,0 +1,65 @@
+// The field handwriting kit (ticket 010; protocol in bench/FIELD.md).
+//
+// Plan a kit:   node bench/fieldkit.ts plan --out <dir> [--stations 24] [--per 3] [--seed 1]
+//               writes stations.csv, list.csv and sheets.html
+// Score prep:   node bench/fieldkit.ts truth --photos <dir> --stations <stations.csv> [--out truth.csv]
+//               then: node bench/run.ts --photos <dir> --truth truth.csv --list list.csv
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { extname, join } from "node:path";
+import { parseArgs } from "node:util";
+import {
+  listCsv,
+  parseStations,
+  planKit,
+  sheetsHtml,
+  stationsCsv,
+  truthCsv,
+  truthFromPhotos,
+} from "../src/fieldkit.ts";
+
+const PHOTO = new Set([".jpg", ".jpeg", ".png", ".heic", ".webp", ".tif"]);
+const { positionals, values: args } = parseArgs({
+  allowPositionals: true,
+  options: {
+    out: { type: "string" },
+    stations: { type: "string" },
+    per: { type: "string", default: "3" },
+    seed: { type: "string", default: "1" },
+    photos: { type: "string" },
+  },
+});
+
+const USAGE =
+  "usage: node bench/fieldkit.ts plan --out <dir> [--stations 24] [--per 3] [--seed 1]\n" +
+  "       node bench/fieldkit.ts truth --photos <dir> --stations <csv> [--out truth.csv]";
+
+if (positionals[0] === "plan" && args.out) {
+  const seed = Number(args.seed);
+  const kit = planKit(Number(args.stations ?? 24), Number(args.per), seed);
+  mkdirSync(args.out, { recursive: true });
+  writeFileSync(join(args.out, "stations.csv"), `${stationsCsv(kit)}\n`);
+  writeFileSync(join(args.out, "list.csv"), `${listCsv(kit)}\n`);
+  writeFileSync(join(args.out, "sheets.html"), sheetsHtml(kit, seed));
+  const codes = kit.reduce((n, s) => n + s.codes.length, 0);
+  console.log(
+    `${kit.length} stations, ${codes} codes, seed ${seed}: ${args.out}`,
+  );
+} else if (positionals[0] === "truth" && args.photos && args.stations) {
+  const kit = parseStations(readFileSync(args.stations, "utf8"));
+  const photos = readdirSync(args.photos)
+    .filter((f) => PHOTO.has(extname(f).toLowerCase()))
+    .sort();
+  const t = truthFromPhotos(photos, kit);
+  const out = args.out ?? join(args.photos, "truth.csv");
+  writeFileSync(out, `${truthCsv(t.rows)}\n`);
+  console.log(
+    `${photos.length - t.unmatched.length} photos, ${t.rows.length} codes: ${out}`,
+  );
+  if (t.unmatched.length)
+    console.log(`No station in the name: ${t.unmatched.join(", ")}`);
+  if (t.unphotographed.length)
+    console.log(`No photo yet: ${t.unphotographed.join(", ")}`);
+} else {
+  console.error(USAGE);
+  process.exit(2);
+}
