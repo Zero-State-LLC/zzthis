@@ -15,16 +15,15 @@ export interface ListedCode {
   readonly label: string;
 }
 
+export type ListedRefusal =
+  | "not-a-code"
+  | "wrong-length"
+  | "unknown-word"
+  | "check-mismatch";
+
 export type ListedParse =
   | { readonly ok: true; readonly code: ListedCode }
-  | {
-      readonly ok: false;
-      readonly reason:
-        | "not-a-code"
-        | "wrong-length"
-        | "unknown-word"
-        | "check-mismatch";
-    };
+  | { readonly ok: false; readonly reason: ListedRefusal };
 
 // "zz-copper-cedar-anchor-zz" or "copper cedar anchor", in any case.
 export function parseListedCode(
