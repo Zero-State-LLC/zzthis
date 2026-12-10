@@ -3,7 +3,7 @@ import {
   type CodeKind,
   type CodeVariant,
   type ParseFailure,
-} from "./grammar";
+} from "@zzthis/zz-core/grammar";
 import { resolve, type ResolveResult } from "./resolver";
 
 // A letter outside A-Z. Hangul, kana, Hebrew-script, and accented Latin count.

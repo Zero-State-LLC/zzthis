@@ -20,7 +20,7 @@ Done when: `npm run test` passes every vector row, and the site build, `check-di
 
 ## Group A. Contract shell ([#60](https://github.com/Zero-State-LLC/zzthis/issues/60))
 
-- [x] T025 Policy tests in `tests/edgeCache.test.ts`. The Worker keeps these true.
+- [x] T025 Policy tests in `tests/edgeCache.test.ts`. The Worker keeps these true. Since 2026-12-08 the policy tests run against the Worker itself in `workers/api/test/cache.test.ts`, `limits.test.ts`, `resolve.test.ts`, and `idle.test.ts`; the site's model of the policy (`src/lib/edgeCache.ts`) and its test were removed (`docs/architecture/adr/0002-edge-cache-policy-lives-in-the-worker.md`).
 - [x] T001 Worker skeleton in `workers/api` with lint, typecheck, and tests wired into the root scripts. No new required workflow. Use the test toolchain in plan.md (Technical context, Tests): Vitest 4.1.11 with `@vitest/coverage-istanbul` 4.1.11 and `@cloudflare/vitest-pool-workers` ^0.22.0 in `workers/api` only, and the root `test` script from plan.md Coverage. These config edits are in scope and are not validator patches:
   - `.gitignore` adds `**/.wrangler/`, `**/.dev.vars`, `**/.dev.vars.*`, and `!**/.dev.vars.example`.
   - `eslint.config.js` `globalIgnores` becomes `["**/dist/", "**/node_modules/", "**/.astro/", "**/coverage/", "**/.wrangler/", "public/", "workers/api/src/generated/", "packages/zz-core/src/generated/"]`.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import openapi from "../src/generated/openapi.json";
+import { BODY_MAX, NOTE_MAX, TITLE_MAX } from "../src/lib/text.ts";
 import { call } from "./helpers/http.ts";
 import { contractOperations, expectMatchesSchema } from "./helpers/schema.ts";
 import { makeWorld } from "./helpers/world.ts";
@@ -128,5 +129,14 @@ describe("GET /v1/openapi.json (FR-002)", () => {
     const body = await expectMatchesSchema(response, "getOpenApi", 200);
     expect(body).toEqual(openapi);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
+  });
+});
+
+describe("text limits (FR-007)", () => {
+  it("equal the maxLength values in openapi.yaml", () => {
+    const schemas = openapi.components.schemas;
+    expect(TITLE_MAX).toBe(schemas.EverydayRecord.properties.title.maxLength);
+    expect(BODY_MAX).toBe(schemas.EverydayRecord.properties.body.maxLength);
+    expect(NOTE_MAX).toBe(schemas.ReportRequest.properties.note.maxLength);
   });
 });
