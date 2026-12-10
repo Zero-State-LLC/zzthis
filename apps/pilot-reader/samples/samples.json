@@ -1,0 +1,230 @@
+[
+  {
+    "id": "printed-02",
+    "title": "Printed labels",
+    "photos": ["printed-02.jpg"],
+    "list": [
+      {
+        "code": "zz-ferret-deputize-surname-zz",
+        "item": "BATTERY, BOX"
+      },
+      {
+        "code": "zz-audible-thread-perceive-zz",
+        "item": "GLOVES, WORK"
+      },
+      {
+        "code": "zz-explain-cleaver-payee-zz",
+        "item": "MEDICAL KIT"
+      },
+      {
+        "code": "zz-duration-commence-canal-zz",
+        "item": "TAPE, DUCT"
+      },
+      {
+        "code": "zz-stagnant-underfed-prideful-zz",
+        "item": "LIGHT STICKS"
+      },
+      {
+        "code": "zz-duckbill-pulsate-drowsily-zz",
+        "item": "COT, FOLDING"
+      },
+      {
+        "code": "zz-wildland-unsocial-trombone-zz",
+        "item": "FIRST AID REFILL"
+      }
+    ],
+    "onPhoto": 6
+  },
+  {
+    "id": "stencil-03",
+    "title": "Stenciled cartons",
+    "photos": ["stencil-03.jpg"],
+    "list": [
+      {
+        "code": "zz-shun-unflawed-underarm-zz",
+        "item": "ROPE, 100 FT"
+      },
+      {
+        "code": "zz-reapply-ending-outshoot-zz",
+        "item": "TARP, 12X16"
+      },
+      {
+        "code": "zz-headache-unsliced-exterior-zz",
+        "item": "TENT STAKES"
+      },
+      {
+        "code": "zz-verify-tarot-polygon-zz",
+        "item": "GLOVES, WORK"
+      },
+      {
+        "code": "zz-reburial-manhole-juncture-zz",
+        "item": "WATER, 24 BTL"
+      },
+      {
+        "code": "zz-camera-trousers-false-zz",
+        "item": "FIRST AID REFILL"
+      },
+      {
+        "code": "zz-residue-semantic-chewing-zz",
+        "item": "CHEMLIGHTS, BOX"
+      }
+    ],
+    "onPhoto": 6
+  },
+  {
+    "id": "marker-02",
+    "title": "Marker-style lettering",
+    "photos": ["marker-02.jpg"],
+    "list": [
+      {
+        "code": "zz-pleading-antelope-slurp-zz",
+        "item": "WATER, 24 BTL"
+      },
+      {
+        "code": "zz-hardship-starship-catacomb-zz",
+        "item": "LIGHT STICKS"
+      },
+      {
+        "code": "zz-estimate-flounder-pebbly-zz",
+        "item": "LIGHT STICKS"
+      },
+      {
+        "code": "zz-herald-lividly-spool-zz",
+        "item": "OIL, ENGINE 1QT"
+      },
+      {
+        "code": "zz-gestate-doornail-mushroom-zz",
+        "item": "PAPER, A4"
+      },
+      {
+        "code": "zz-defraud-lifting-slogan-zz",
+        "item": "CHEMLIGHTS, BOX"
+      },
+      {
+        "code": "zz-trekker-revenue-anaconda-zz",
+        "item": "GENERATOR FILTER"
+      }
+    ],
+    "onPhoto": 6
+  },
+  {
+    "id": "printed-hard-03",
+    "title": "Far shot, poor light",
+    "photos": ["printed-hard-03.jpg"],
+    "list": [
+      {
+        "code": "zz-ability-motivate-surgical-zz",
+        "item": "SANDBAGS, BALE"
+      },
+      {
+        "code": "zz-coleslaw-roundup-doubling-zz",
+        "item": "TAPE, DUCT"
+      },
+      {
+        "code": "zz-aqua-harddisk-stimuli-zz",
+        "item": "BATTERY, BOX"
+      },
+      {
+        "code": "zz-headband-humorous-catlike-zz",
+        "item": "ROPE, 100 FT"
+      },
+      {
+        "code": "zz-wriggly-storage-document-zz",
+        "item": "CABLE, 50 FT"
+      },
+      {
+        "code": "zz-stereo-lushness-reassure-zz",
+        "item": "FILTER, FUEL"
+      },
+      {
+        "code": "zz-gracious-thirsty-reverend-zz",
+        "item": "BATTERY, BOX"
+      },
+      {
+        "code": "zz-amnesty-umpire-pleading-zz",
+        "item": "PAPER, A4"
+      },
+      {
+        "code": "zz-porridge-velcro-luckily-zz",
+        "item": "RATIONS, CASE"
+      },
+      {
+        "code": "zz-omnivore-onward-unreal-zz",
+        "item": "TENT STAKES"
+      },
+      {
+        "code": "zz-entrap-operate-active-zz",
+        "item": "ROPE, 100 FT"
+      },
+      {
+        "code": "zz-ladder-hypnotic-hangover-zz",
+        "item": "FIRST AID REFILL"
+      },
+      {
+        "code": "zz-tarot-premiere-outmatch-zz",
+        "item": "CHEMLIGHTS, BOX"
+      }
+    ],
+    "onPhoto": 12
+  },
+  {
+    "id": "sweep-01",
+    "title": "Pallet sweep, three photos",
+    "photos": ["sweep-01-a.jpg", "sweep-01-b.jpg", "sweep-01-c.jpg"],
+    "list": [
+      {
+        "code": "zz-emcee-protegee-lustrous-zz",
+        "item": "ROPE, 100 FT"
+      },
+      {
+        "code": "zz-walnut-outbreak-unfunded-zz",
+        "item": "WATER, 24 BTL"
+      },
+      {
+        "code": "zz-baggage-embassy-shale-zz",
+        "item": "ROPE, 100 FT"
+      },
+      {
+        "code": "zz-grafted-cascade-sheet-zz",
+        "item": "OIL, ENGINE 1QT"
+      },
+      {
+        "code": "zz-crunchy-unbutton-vanity-zz",
+        "item": "TARP, 12X16"
+      },
+      {
+        "code": "zz-confront-submerge-sublime-zz",
+        "item": "GLOVES, WORK"
+      },
+      {
+        "code": "zz-penalty-kisser-reliably-zz",
+        "item": "SANDBAGS, BALE"
+      },
+      {
+        "code": "zz-mustang-portable-jersey-zz",
+        "item": "TAPE, DUCT"
+      },
+      {
+        "code": "zz-cinnamon-pencil-almost-zz",
+        "item": "LIGHT STICKS"
+      },
+      {
+        "code": "zz-rascal-anemia-outrage-zz",
+        "item": "TENT STAKES"
+      },
+      {
+        "code": "zz-identify-erupt-reverend-zz",
+        "item": "WATER, 24 BTL"
+      },
+      {
+        "code": "zz-tadpole-camisole-pancreas-zz",
+        "item": "CHEMLIGHTS, BOX"
+      },
+      {
+        "code": "zz-gullible-yoyo-monogamy-zz",
+        "item": "GENERATOR FILTER"
+      }
+    ],
+    "onPhoto": 12
+  }
+]

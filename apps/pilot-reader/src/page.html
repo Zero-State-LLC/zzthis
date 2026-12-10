@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>zz pallet reader</title>
+    <meta
+      name="claude:search"
+      content="A phone-browser pilot that reads zz word codes on cartons from a photo, checks each code with its check word, and ticks off a packing list. Photos are read on the device with Tesseract OCR; boxes are drawn on the photo in green, orange or red, beside a receiving checklist with found, check, missing and not-on-list counts. Also called a batch label scanner, receiving checklist or pallet inventory reader."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Stardos+Stencil:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: field equipment, calm and exact; a receiving checklist you can trust at a glance.
+   IDEA: the receiving clerk's hand receipt clipped beside a pallet photo: the photo gets inspection marks, the receipt gets ticked.
+   PICTURE: the pallet photo itself, with a drawn box on every code it read.
+   COLOUR and TYPE: olive drab band, sand paper ground, field ink; green tick, signal orange for check, red for missing. Stardos Stencil title, Barlow text, Plex Mono codes.
+   LAYOUT: band with title and status; photo left, receipt right; stacks below 900px as photo, receipt, then the rest. */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f1ece0, #14170f);
+        --paper: light-dark(#fbf8f1, #1d2116);
+        --ink: light-dark(#1c2014, #ebe7da);
+        --mute: light-dark(#5e604f, #a6a58f);
+        --line: light-dark(#d8d0bb, #363b2a);
+        --od: light-dark(#3d4a1f, #2c3618);
+        --odInk: #f3efe2;
+        --sand: light-dark(#c9b68f, #8e7d58);
+        --ok: light-dark(#2f6b16, #86c25a);
+        --check: light-dark(#c64d0b, #ff8a3d);
+        --bad: light-dark(#b3261e, #ff6b5e);
+        --off: light-dark(#3b5a86, #8fb0e0);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Barlow,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.08;
+        text-wrap: balance;
+        margin: 0;
+      }
+      button,
+      .btn {
+        font:
+          600 16px/1 Barlow,
+          system-ui,
+          sans-serif;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 10px;
+        border: 1.5px solid var(--ink);
+        background: var(--paper);
+        color: var(--ink);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      button:focus-visible,
+      .btn:focus-within,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--check);
+        outline-offset: 2px;
+      }
+      button.primary,
+      .btn.primary {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .code {
+        font:
+          600 15px/1.3 "IBM Plex Mono",
+          ui-monospace,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .band {
+        padding: clamp(20px, 3.5vw, 44px) max(4vw, 16px);
+      }
+      .small {
+        font-size: 14px;
+        color: var(--mute);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .top {
+        background: var(--od);
+        color: var(--odInk);
+        padding-bottom: 22px;
+      }
+      .top h1 {
+        font:
+          700 clamp(32px, 5.4vw, 52px)/1.02 "Stardos Stencil",
+          Barlow,
+          sans-serif;
+        letter-spacing: 0.01em;
+      }
+      .top p {
+        max-width: 62ch;
+        margin: 10px 0 0;
+        font-size: 17px;
+        color: #e3dfcf;
+      }
+      .top .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        align-items: end;
+        justify-content: space-between;
+      }
+      .engine {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        font-size: 15px;
+      }
+      .engine .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #c9b68f;
+        flex: none;
+      }
+      .engine[data-state="ready"] .dot {
+        background: #9fd36c;
+      }
+      .engine[data-state="busy"] .dot {
+        background: #ffb15c;
+        animation: pulse 1s infinite alternate;
+      }
+      .engine[data-state="error"] .dot {
+        background: #ff6b5e;
+      }
+      @keyframes pulse {
+        to {
+          opacity: 0.35;
+        }
+      }
+      .top button {
+        border-color: #e3dfcf;
+        background: transparent;
+        color: #f3efe2;
+      }
+      .top button.primary {
+        background: #f3efe2;
+        color: #2c3618;
+      }
+    </style>
+    <header class="band top">
+      <div class="row">
+        <div>
+          <h1>zz pallet reader</h1>
+          <p>
+            Photograph a pallet. Every zz code on it is read on this device,
+            checked with its check word, and ticked off the packing list. Photos
+            never leave the browser.
+          </p>
+        </div>
+      </div>
+      <div class="engine" id="engine" data-state="idle">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="engineText"
+          >Reader not loaded yet. It downloads once (about 31 MB) and then works
+          from the browser cache.</span
+        >
+        <button id="loadBtn" type="button">Load reader now</button>
+      </div>
+    </header>
+
+    <style>
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: clamp(16px, 2.5vw, 32px);
+        align-items: start;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      @media (max-width: 900px) {
+        .work {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .tools label.btn input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+      .samples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 0 0 14px;
+      }
+      .samples button {
+        min-height: 40px;
+        font-size: 15px;
+        padding: 0 12px;
+        border-color: var(--line);
+      }
+      .stage {
+        position: relative;
+        background: #262a1d;
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 1px 0 var(--line);
+      }
+      .stage canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        cursor: pointer;
+      }
+      .stage .empty {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #d8d2bf;
+        padding: 24px;
+      }
+      .stage .empty b {
+        display: block;
+        font:
+          700 22px/1.2 "Barlow Condensed",
+          Barlow,
+          sans-serif;
+        margin-bottom: 6px;
+        color: #f3efe2;
+      }
+      .bar {
+        height: 4px;
+        background: transparent;
+        margin-top: 8px;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--check);
+        transition: width 0.3s;
+      }
+      .passlog {
+        margin: 6px 0 0;
+        min-height: 1.4em;
+      }
+      .thumbs {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px 0 2px;
+        scroll-snap-type: x mandatory;
+      }
+      .thumbs button {
+        flex: none;
+        padding: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        width: 96px;
+        height: 72px;
+        border: 2px solid var(--line);
+        scroll-snap-align: start;
+        position: relative;
+      }
+      .thumbs button[aria-current="true"] {
+        border-color: var(--ink);
+      }
+      .thumbs img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .thumbs span {
+        position: absolute;
+        right: 4px;
+        bottom: 4px;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          600 12px/1 Barlow,
+          system-ui,
+          sans-serif;
+        padding: 3px 5px;
+        border-radius: 5px;
+      }
+      .detail {
+        margin-top: 12px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .detail[hidden] {
+        display: none;
+      }
+      .detail h3 {
+        font:
+          700 18px/1.2 Barlow,
+          system-ui,
+          sans-serif;
+        margin-bottom: 6px;
+      }
+      .detail dl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 4px 14px;
+        margin: 8px 0 0;
+        font-size: 15px;
+      }
+      .detail dt {
+        color: var(--mute);
+      }
+      .detail dd {
+        margin: 0;
+      }
+    </style>
+    <main class="band">
+      <div class="work">
+        <section aria-label="Photo">
+          <div class="tools">
+            <label class="btn primary"
+              >Take photo<input
+                id="camera"
+                type="file"
+                accept="image/*"
+                capture="environment"
+            /></label>
+            <label class="btn"
+              >Add photos<input
+                id="files"
+                type="file"
+                accept="image/*"
+                multiple
+            /></label>
+            <button
+              id="deepBtn"
+              type="button"
+              title="Also read labels turned sideways (slower)"
+            >
+              Read sideways labels too
+            </button>
+          </div>
+          <div class="samples" id="samples">
+            <span class="small"
+              >Or try a sample pallet (synthetic photos):</span
+            >
+          </div>
+          <div class="stage" id="stage">
+            <canvas
+              id="canvas"
+              width="1600"
+              height="1200"
+              aria-label="Photo with a box on each code read"
+            ></canvas>
+            <div class="empty" id="empty">
+              <div>
+                <b>No photo yet</b>Take a photo of cartons with zz labels, or
+                pick a sample above.
+              </div>
+            </div>
+          </div>
+          <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+          <p class="passlog small" id="passlog" aria-live="polite"></p>
+          <div class="thumbs" id="thumbs" aria-label="Photos read so far"></div>
+          <div class="detail" id="detail" hidden aria-live="polite"></div>
+        </section>
+
+        <style>
+          .receipt {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px clamp(14px, 2vw, 22px);
+          }
+          .receipt h2 {
+            font:
+              700 24px/1.1 "Barlow Condensed",
+              Barlow,
+              sans-serif;
+          }
+          .tally {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin: 14px 0;
+          }
+          .tally div {
+            border-top: 4px solid var(--line);
+            padding-top: 6px;
+          }
+          .tally b {
+            display: block;
+            font:
+              700 clamp(26px, 3.4vw, 36px)/1 "Barlow Condensed",
+              Barlow,
+              sans-serif;
+          }
+          .tally span {
+            font-size: 13px;
+            color: var(--mute);
+          }
+          .tally .t-ok {
+            border-color: var(--ok);
+          }
+          .tally .t-ok b {
+            color: var(--ok);
+          }
+          .tally .t-check {
+            border-color: var(--check);
+          }
+          .tally .t-check b {
+            color: var(--check);
+          }
+          .tally .t-miss {
+            border-color: var(--bad);
+          }
+          .tally .t-miss b {
+            color: var(--bad);
+          }
+          .tally .t-off {
+            border-color: var(--off);
+          }
+          .tally .t-off b {
+            color: var(--off);
+          }
+          .rows {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--line);
+          }
+          .rows li {
+            display: grid;
+            grid-template-columns: 28px minmax(0, 1fr) auto;
+            gap: 4px 10px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+          }
+          .rows .mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font:
+              700 14px/1 Barlow,
+              system-ui,
+              sans-serif;
+            color: #fff;
+            background: var(--line);
+          }
+          .rows .s-found .mark {
+            background: var(--ok);
+          }
+          .rows .s-check .mark {
+            background: var(--check);
+          }
+          .rows .s-missing .mark {
+            background: transparent;
+            border: 2px dashed var(--bad);
+            color: var(--bad);
+          }
+          .rows .s-unlisted .mark {
+            background: var(--off);
+          }
+          .rows .item {
+            font-weight: 600;
+            font-size: 15px;
+          }
+          .rows .why {
+            font-size: 13px;
+            color: var(--mute);
+          }
+          .rows .acts {
+            display: flex;
+            gap: 6px;
+          }
+          .rows .acts button {
+            min-height: 40px;
+            padding: 0 10px;
+            font-size: 14px;
+          }
+          .rows .acts .yes {
+            border-color: var(--ok);
+            color: var(--ok);
+          }
+          .receipt .foot {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+          }
+          details.edit {
+            margin-top: 14px;
+          }
+          details.edit summary {
+            cursor: pointer;
+            font-weight: 600;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+          }
+          textarea {
+            width: 100%;
+            min-height: 180px;
+            font:
+              500 14px/1.5 "IBM Plex Mono",
+              ui-monospace,
+              monospace;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px;
+          }
+          .toggle {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 12px;
+            font-size: 15px;
+          }
+          .toggle input {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--od);
+          }
+          .copied {
+            color: var(--ok);
+            font-weight: 600;
+          }
+        </style>
+        <section class="receipt" aria-label="Packing list">
+          <h2 id="listTitle">Packing list</h2>
+          <p class="small" id="listNote">
+            Load a sample or paste your own list below. Codes that are read but
+            not on the list show up as not on list.
+          </p>
+          <div class="tally" id="tally"></div>
+          <ul class="rows" id="rows"></ul>
+          <div class="foot">
+            <button id="copyCsv" type="button">Copy results as CSV</button>
+            <button id="clearPhotos" type="button">Clear photos</button>
+            <span id="copyNote" class="small" aria-live="polite"></span>
+          </div>
+          <label class="toggle"
+            ><input type="checkbox" id="confirmOnly" /> Ask me to confirm every
+            read (confirm-only mode)</label
+          >
+          <details class="edit">
+            <summary>Edit packing list</summary>
+            <p class="small">
+              One code per line. Add the item after a bar:
+              <span class="code">zz-copper-cedar-anchor-zz | WATER, 24 BTL</span
+              >. Each code is checked as you type, so a typo in the list shows
+              up here.
+            </p>
+            <textarea
+              id="listText"
+              spellcheck="false"
+              aria-label="Packing list, one code per line"
+            ></textarea>
+            <p class="small" id="listProblems" aria-live="polite"></p>
+            <div class="foot">
+              <button id="applyList" type="button" class="primary">
+                Use this list</button
+              ><button id="newCodes" type="button">
+                Issue 8 new demo codes
+              </button>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <style>
+      .labels {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .labels h2,
+      .how h2 {
+        font:
+          700 clamp(24px, 3vw, 32px)/1.1 "Barlow Condensed",
+          Barlow,
+          sans-serif;
+        margin-bottom: 8px;
+      }
+      .sheet {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .label {
+        background: #fbfaf5;
+        color: #111;
+        border: 3px solid #222;
+        border-radius: 4px;
+        padding: 12px 16px;
+      }
+      .label small {
+        display: block;
+        font:
+          700 13px/1.2 Barlow,
+          sans-serif;
+        letter-spacing: 0.02em;
+      }
+      .label strong {
+        display: block;
+        font:
+          700 clamp(18px, 2.3vw, 24px)/1.25 "DejaVu Sans",
+          Verdana,
+          Arial,
+          sans-serif;
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .label span {
+        font:
+          600 13px/1 Barlow,
+          sans-serif;
+      }
+    </style>
+    <section class="band labels" aria-label="Labels">
+      <h2>Labels for this list</h2>
+      <p class="small">
+        For a live demo: show these on a laptop or print them, put them on
+        boxes, and photograph them with a phone.
+      </p>
+      <details>
+        <summary class="btn" style="width: fit-content">Show labels</summary>
+        <div class="sheet" id="sheet"></div>
+      </details>
+    </section>
+
+    <style>
+      .how {
+        max-width: 1400px;
+        margin: 0 auto;
+        border-top: 1px solid var(--line);
+      }
+      .how .cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 24px;
+        margin-top: 14px;
+      }
+      .how h3 {
+        font:
+          700 18px/1.2 Barlow,
+          system-ui,
+          sans-serif;
+        margin-bottom: 6px;
+      }
+      .how p {
+        margin: 0 0 10px;
+        max-width: 68ch;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      th,
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: right;
+        white-space: nowrap;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        white-space: normal;
+      }
+      th {
+        font-weight: 600;
+        color: var(--mute);
+      }
+      @media (max-width: 600px) {
+        table {
+          font-size: 13px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding-block: 10px;
+        }
+        .stack td {
+          display: flow-root;
+          border: 0;
+          padding: 3px 0;
+          padding-inline-start: 8em;
+          text-align: start;
+        }
+        .stack td::before {
+          content: attr(data-l);
+          float: inline-start;
+          width: 7.5em;
+          margin-inline-start: -8em;
+          white-space: normal;
+        }
+        .stack td:empty {
+          display: none;
+        }
+      }
+    </style>
+    <script>
+      new MutationObserver(() => {
+        for (const c of document.querySelectorAll(".stack td:not([data-l])")) {
+          let i = 0,
+            p = c;
+          while ((p = p.previousElementSibling)) i += p.colSpan;
+          c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || "";
+        }
+      }).observe(document, { childList: true, subtree: true });
+    </script>
+    <section class="band how" aria-label="How it works">
+      <h2>How a read is decided</h2>
+      <div class="cols">
+        <div>
+          <h3>Find, then read</h3>
+          <p>
+            The whole photo is read once. Then every line of small writing that
+            was not settled is cut out of the full-size photo, enlarged,
+            sharpened and read again.
+          </p>
+          <p>
+            Tesseract OCR runs inside this browser in WebAssembly. No image is
+            sent anywhere.
+          </p>
+        </div>
+        <div>
+          <h3>Check every code</h3>
+          <p>
+            Each misread word is snapped to the nearest of the 2,663 list words,
+            weighting lookalike letters (rn and m, cl and d) as small slips. The
+            third word must equal the check word of the first two, so a random
+            wrong code passes one time in 2,663.
+          </p>
+          <p>
+            Green: read exactly, or fixed with no other code close. Orange:
+            probably right, needs a tap. One unreadable word can be rebuilt from
+            the other two, but only as orange.
+          </p>
+        </div>
+        <div>
+          <h3>Bench so far</h3>
+          <p>
+            Synthetic photos only: 32 pallet shots, 240 codes, same engine and
+            model family, scored by
+            <span class="code">packages/zz-reader/bench/run.ts</span> on
+            2026-12-08.
+          </p>
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Photo set</th>
+                  <th>Codes</th>
+                  <th>Green</th>
+                  <th>Orange</th>
+                  <th>Missed</th>
+                  <th>Wrong green</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Printed labels</td>
+                  <td>48</td>
+                  <td>47</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>Printed, small and poorly lit</td>
+                  <td>96</td>
+                  <td>65</td>
+                  <td>3</td>
+                  <td>28</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>Stenciled on cardboard</td>
+                  <td>48</td>
+                  <td>47</td>
+                  <td>0</td>
+                  <td>1</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>Marker-style font</td>
+                  <td>48</td>
+                  <td>48</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            Not yet measured: real phone photos, real handwriting, rain and
+            dirt. Those are the field bench.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script type="application/json" id="samples-data">
+      <!--SAMPLES-->
+    </script>
+    <!--APP-->
+  </body>
+</html>
