@@ -1,9 +1,11 @@
-export type NavKey = "how" | "applications" | "demo" | "about" | "contact";
+export type NavKey =
+  "how" | "applications" | "demo" | "about" | "zzain" | "contact";
 
 export interface NavItem {
   key: NavKey;
   label: string;
   path: string;
+  italic?: boolean;
 }
 
 export const navItems: readonly NavItem[] = [
@@ -12,6 +14,8 @@ export const navItems: readonly NavItem[] = [
   // [MICHAEL 2026-10-08] Demo joins the top menu, in the footer's order.
   { key: "demo", label: "Demo", path: "demo" },
   { key: "about", label: "About", path: "about" },
+  // [MICHAEL 2026-12-07] zzAIN joins both menus, in italics.
+  { key: "zzain", label: "zzAIN", path: "zzain", italic: true },
   { key: "contact", label: "Contact", path: "contact" },
 ];
 
@@ -20,6 +24,7 @@ export const contactEmail = "1@1000x10.com";
 export interface FooterItem {
   label: string;
   path: string;
+  italic?: boolean;
 }
 
 export const footerItems: readonly FooterItem[] = [
@@ -27,6 +32,7 @@ export const footerItems: readonly FooterItem[] = [
   { label: "Applications", path: "applications" },
   { label: "Demo", path: "demo" },
   { label: "About", path: "about" },
+  { label: "zzAIN", path: "zzain", italic: true },
   { label: "Contact", path: "contact" },
 ];
 

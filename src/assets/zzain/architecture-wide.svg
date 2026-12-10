@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 600" aria-hidden="true" focusable="false"><defs><marker id="architecture-wide-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--color-accent)"/></marker><marker id="architecture-wide-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--color-rule-strong)"/></marker></defs>
+<rect x="24" y="90" width="180" height="120" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="114.0" y="122.0" text-anchor="middle" style="font:600 20px var(--font-body);fill:var(--color-ink)">Physical start</text>
+<text x="114.0" y="148.0" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">marked object,</text>
+<text x="114.0" y="170.1" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">written ticket</text>
+<rect x="24" y="250" width="180" height="120" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="114.0" y="282.0" text-anchor="middle" style="font:600 20px var(--font-body);fill:var(--color-ink)">Digital start</text>
+<text x="114.0" y="308.0" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">order, record,</text>
+<text x="114.0" y="330.1" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">message, idea</text>
+<rect x="262" y="160" width="150" height="140" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-accent);stroke-width:2.5"/>
+<text x="337.0" y="192.0" text-anchor="middle" style="font:600 20px var(--font-body);fill:var(--color-ink)">zz-code</text>
+<text x="337.0" y="218.0" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">written, typed,</text>
+<text x="337.0" y="240.1" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">spoken or</text>
+<text x="337.0" y="262.2" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">scanned</text>
+<path d="M204 150C235 150 230 210 259 215" marker-end="url(#architecture-wide-o)" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<path d="M204 310C235 310 230 250 259 245" marker-end="url(#architecture-wide-o)" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<rect x="466" y="60" width="330" height="320" rx="3" style="fill:var(--color-panel);stroke:var(--color-accent);stroke-width:2.5"/>
+<text x="631" y="96.0" text-anchor="middle" style="font:600 25px var(--font-display);fill:var(--color-ink)">zz-agency</text>
+<text x="631" y="122.0" text-anchor="middle" style="font:400 16px var(--font-body);fill:var(--color-ink-2)">creator-directed: purpose, owner, rules</text>
+<rect x="486" y="144" width="290" height="216" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-accent);stroke-width:2.5"/>
+<text x="631.0" y="176.0" text-anchor="middle" style="font:600 20px var(--font-body);fill:var(--color-ink)">zz-container</text>
+<text x="631.0" y="202.0" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">neutral collaboration space,</text>
+<text x="631.0" y="224.1" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">governed capabilities</text>
+<rect x="520" y="260" width="222" height="76" rx="3" style="fill:var(--color-paper);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="631" y="292.0" text-anchor="middle" style="font:600 20px var(--font-body);fill:var(--color-ink)">zzPage</text>
+<text x="631" y="318.0" text-anchor="middle" style="font:400 16px var(--font-body);fill:var(--color-ink-2)">the human-facing view</text>
+<path d="M412 230H463" marker-end="url(#architecture-wide-o)" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<text x="466" y="42.0" text-anchor="start" style="font:500 17px var(--font-mono);fill:var(--color-accent-ink)">zz-agency channel: MVP focus</text>
+<rect x="850" y="160" width="170" height="140" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-accent);stroke-width:2.5"/>
+<text x="935.0" y="192.0" text-anchor="middle" style="font:600 20px var(--font-body);fill:var(--color-ink)">AI-first</text>
+<text x="935.0" y="218.0" text-anchor="middle" style="font:600 20px var(--font-body);fill:var(--color-ink)">orchestration</text>
+<text x="935.0" y="244.0" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">discover, ask,</text>
+<text x="935.0" y="266.1" text-anchor="middle" style="font:400 17px var(--font-body);fill:var(--color-ink-2)">negotiate</text>
+<path d="M796 230H847" marker-end="url(#architecture-wide-o)" marker-start="url(#architecture-wide-o)" style="fill:none;stroke:var(--color-accent);stroke-width:3"/>
+<rect x="1080" y="60" width="196" height="68" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="1178" y="101.0" text-anchor="middle" style="font:600 18px var(--font-body);fill:var(--color-ink)">Authorized people</text>
+<path d="M1020 230C1050 230 1050 94 1077 94" marker-end="url(#architecture-wide-o)" marker-start="url(#architecture-wide-o)" style="fill:none;stroke:var(--color-accent);stroke-width:2"/>
+<rect x="1080" y="144" width="196" height="68" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="1178" y="173.0" text-anchor="middle" style="font:600 18px var(--font-body);fill:var(--color-ink)">External AI</text>
+<text x="1178" y="196.4" text-anchor="middle" style="font:600 18px var(--font-body);fill:var(--color-ink)">representatives</text>
+<path d="M1020 230C1050 230 1050 178 1077 178" marker-end="url(#architecture-wide-o)" marker-start="url(#architecture-wide-o)" style="fill:none;stroke:var(--color-accent);stroke-width:2"/>
+<rect x="1080" y="228" width="196" height="68" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="1178" y="269.0" text-anchor="middle" style="font:600 18px var(--font-body);fill:var(--color-ink)">Enterprise systems</text>
+<path d="M1020 230C1050 230 1050 262 1077 262" marker-end="url(#architecture-wide-o)" marker-start="url(#architecture-wide-o)" style="fill:none;stroke:var(--color-accent);stroke-width:2"/>
+<rect x="1080" y="312" width="196" height="68" rx="3" style="fill:var(--color-panel-2);stroke:var(--color-rule-strong);stroke-width:1.5"/>
+<text x="1178" y="353.0" text-anchor="middle" style="font:600 18px var(--font-body);fill:var(--color-ink)">Services</text>
+<path d="M1020 230C1050 230 1050 346 1077 346" marker-end="url(#architecture-wide-o)" marker-start="url(#architecture-wide-o)" style="fill:none;stroke:var(--color-accent);stroke-width:2"/>
+<rect x="500" y="450" width="262" height="84" rx="3" style="fill:var(--color-paper);stroke:var(--color-rule-strong);stroke-width:1.5;stroke-dasharray:7 5"/>
+<text x="631" y="484.0" text-anchor="middle" style="font:600 19px var(--font-body);fill:var(--color-ink)">Witness ledger (optional)</text>
+<text x="631" y="511.0" text-anchor="middle" style="font:400 16px var(--font-body);fill:var(--color-ink-2)">selected, approved records</text>
+<path d="M631 380V447" marker-end="url(#architecture-wide-g)" style="fill:none;stroke:var(--color-rule-strong);stroke-width:2.5;stroke-dasharray:8 6"/>
+<path d="M337 300V570H1178V386" marker-end="url(#architecture-wide-g)" style="fill:none;stroke:var(--color-rule-strong);stroke-width:2.5;stroke-dasharray:8 6"/>
+<text x="800" y="556.0" text-anchor="start" style="font:400 18px var(--font-body);fill:var(--color-ink-2)">Direct identification channel</text>
+</svg>
