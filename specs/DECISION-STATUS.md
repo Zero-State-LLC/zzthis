@@ -121,6 +121,16 @@ Full records: [decisions-2026-10-19.md](decisions-2026-10-19.md). Rows in docs/S
 | D-2026-10-19-15 | Write check on a tolerant pair (P-6) | PROPOSED | Prabu |
 | D-2026-10-19-16 | Meaning of "snapped" (P-7) | PROPOSED | Prabu |
 
+## Decisions recorded 2026-12-08
+
+Full records: [decisions-2026-12-08.md](decisions-2026-12-08.md). Evidence: the `prod-v1-rc1` candidate and ticket 015; review in ticket 016. Rows go into docs/SPEC.md Section 9a when accepted.
+
+| ID | Subject | Status | Owner of any pending yes |
+|---|---|---|---|
+| D-2026-12-08-01 | Radio words leave the production list (filter 3) | PROPOSED | Danny |
+| D-2026-12-08-02 | Release candidates `prod-v1-rcN` for review and the field bench, never bundled | PROPOSED | Prabu |
+| D-2026-12-08-03 | `prod-v1` freezes after the field bench scores a candidate or on Danny's date | PROPOSED | Danny |
+
 ## Genuinely open or evidence-gated
 
 | Item | Owner/evidence | Blocking effect |

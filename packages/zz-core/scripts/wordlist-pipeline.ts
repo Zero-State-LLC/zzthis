@@ -1,7 +1,9 @@
 // The spec 003 pipeline: ordered filters over the pinned EFF long wordlist,
 // each with its count, ending in the list and its yield report (US1,
 // FR-004, FR-019, Prototype defaults). Pure apart from hashing, so the test
-// can rebuild the committed files byte for byte.
+// can rebuild the committed files byte for byte. A config picks the version
+// and the filter settings: proto-v0, or a prod-v1 release candidate built as
+// D-2026-10-13-07 describes with what is decided so far.
 import { createHash } from "node:crypto";
 import { levenshtein } from "../src/distance.ts";
 import { NUMBER_WORDS } from "../src/numberWords.ts";
@@ -17,6 +19,35 @@ export const MIN_SIZE = 1000;
 const MIN_DISTANCE = 3;
 const DROPPED = ["zz", "fn", "run", ...NUMBER_WORDS];
 const LOWERCASE = /^[a-z]+$/;
+
+// Filter 4's table: two-letter shapes read as one letter, then letter groups.
+// Two words with equal shape keys collide (D-2026-10-13-07).
+export interface ShapeTable {
+  readonly version: string;
+  readonly status: string;
+  readonly splits: Readonly<Record<string, string>>;
+  readonly groups: readonly (readonly string[])[];
+}
+
+export interface ListConfig {
+  readonly version: string;
+  // filter 3
+  readonly reserved: readonly string[];
+  readonly reservedRule: string;
+  // filter 4; absent means skipped with shapeRule as the reason
+  readonly shapes?: ShapeTable;
+  readonly shapeRule: string;
+  // filter 5 is skipped in every config so far
+  readonly soundRule: string;
+}
+
+export const PROTO_V0_CONFIG: ListConfig = {
+  version: VERSION,
+  reserved: DROPPED,
+  reservedRule: "not zz, fn, run, or a number word zero to nine",
+  shapeRule: "not run in proto-v0 (Q35)",
+  soundRule: "not run in proto-v0 (Q35)",
+};
 
 export interface Removed {
   readonly word: string;
@@ -34,6 +65,11 @@ export interface FilterRow {
   readonly count_out: number;
 }
 
+export interface GroupCost {
+  readonly letters: string;
+  readonly removed: number;
+}
+
 export interface Report {
   readonly version: string;
   readonly source: {
@@ -44,6 +80,11 @@ export interface Report {
     readonly unique_words: number;
   };
   readonly blocklist: "not applied";
+  readonly shapes?: {
+    readonly table: string;
+    readonly status: string;
+    readonly costs: readonly GroupCost[];
+  };
   readonly filters: readonly FilterRow[];
   readonly final_size: number;
   readonly code_space: number;
@@ -113,6 +154,49 @@ function spreadApart(words: readonly string[]): Kept {
   return { kept, removed };
 }
 
+export function shapeKey(word: string, table: ShapeTable): string {
+  let key = word;
+  for (const [pair, letter] of Object.entries(table.splits))
+    key = key.replaceAll(pair, letter);
+  const group = new Map(
+    table.groups.flatMap((letters) => letters.map((l) => [l, letters[0]!])),
+  );
+  return [...key].map((l) => group.get(l) ?? l).join("");
+}
+
+// Filter (4): equal shape keys collide; the earlier word in length then
+// alphabetical order is kept.
+function sameShape(words: readonly string[], table: ShapeTable): Kept {
+  const seen = new Map<string, string>();
+  const kept: string[] = [];
+  const removed: Omit<Removed, "filter">[] = [];
+  for (const word of [...words].sort(byLengthThenAlphabet)) {
+    const key = shapeKey(word, table);
+    const first = seen.get(key);
+    if (first !== undefined) {
+      removed.push({ word, collided_with: first });
+      continue;
+    }
+    seen.set(key, word);
+    kept.push(word);
+  }
+  return { kept, removed };
+}
+
+// What each group (and the splits alone) would remove on its own, so the
+// person choosing the groups sees the price of each.
+function groupCosts(words: readonly string[], table: ShapeTable): GroupCost[] {
+  const alone = (splits: ShapeTable["splits"], groups: ShapeTable["groups"]) =>
+    sameShape(words, { ...table, splits, groups }).removed.length;
+  return [
+    { letters: "splits only", removed: alone(table.splits, []) },
+    ...table.groups.map((g) => ({
+      letters: g.join(" "),
+      removed: alone({}, [g]),
+    })),
+  ];
+}
+
 function isPrime(value: number): boolean {
   if (value < 2) return false;
   for (let divisor = 2; divisor * divisor <= value; divisor += 1) {
@@ -135,7 +219,7 @@ function firstPrimeCount(words: readonly string[]): Kept {
   };
 }
 
-const STEPS: readonly Step[] = [
+const steps = (config: ListConfig): readonly Step[] => [
   {
     name: "lowercase a to z only",
     rule: "every letter is a to z",
@@ -149,11 +233,17 @@ const STEPS: readonly Step[] = [
   },
   {
     name: "reserved words",
-    rule: "not zz, fn, run, or a number word zero to nine",
-    run: (words) => keepIf(words, (word) => !DROPPED.includes(word)),
+    rule: config.reservedRule,
+    run: (words) => keepIf(words, (word) => !config.reserved.includes(word)),
   },
-  { name: "letter shapes", rule: "not run in proto-v0 (Q35)" },
-  { name: "sounds", rule: "not run in proto-v0 (Q35)" },
+  config.shapes
+    ? {
+        name: "letter shapes",
+        rule: config.shapeRule,
+        run: (words) => sameShape(words, config.shapes!),
+      }
+    : { name: "letter shapes", rule: config.shapeRule },
+  { name: "sounds", rule: config.soundRule },
   {
     name: "edit distance",
     rule: "Levenshtein distance at least 3 from every word kept before it, in length then alphabetical order",
@@ -194,18 +284,25 @@ export function checkOutputList(words: readonly string[]): void {
   }
 }
 
-function applySteps(start: readonly string[]): {
+function applySteps(
+  start: readonly string[],
+  config: ListConfig,
+): {
   words: string[];
   filters: FilterRow[];
   removedWords: Removed[];
+  // the words that reach filter 4
+  beforeShapes: string[];
 } {
   let words = [...start];
+  let beforeShapes: string[] = [];
   const filters: FilterRow[] = [];
   const removedWords: Removed[] = [];
-  for (const [index, step] of STEPS.entries()) {
+  for (const [index, step] of steps(config).entries()) {
     if (words.length === 0) {
       throw new Error(`filter ${index + 1} received an empty list`);
     }
+    if (index === 3) beforeShapes = words;
     const result = step.run?.(words) ?? { kept: words, removed: [] };
     filters.push({
       step: index + 1,
@@ -221,11 +318,24 @@ function applySteps(start: readonly string[]): {
     );
     words = result.kept;
   }
-  return { words, filters, removedWords };
+  return { words, filters, removedWords, beforeShapes };
 }
 
 function markdownCell(value: string | number | undefined): string {
   return value === undefined ? "" : String(value);
+}
+
+function shapeSection(shapes: NonNullable<Report["shapes"]>): string[] {
+  return [
+    "## Letter groups",
+    "",
+    `Table \`${shapes.table}\`: ${shapes.status}. Words each group would remove on its own at filter 4:`,
+    "",
+    "| Group | Removed alone |",
+    "|---|---|",
+    ...shapes.costs.map((c) => `| ${c.letters} | ${c.removed} |`),
+    "",
+  ];
 }
 
 export function renderMarkdown(report: Report): string {
@@ -240,7 +350,7 @@ export function renderMarkdown(report: Report): string {
   return [
     `# Yield report: ${report.version}`,
     "",
-    "Generated by `packages/zz-core/scripts/build-wordlist.ts` (spec 003 pipeline). Do not edit. The same data is in `proto-v0.report.json`.",
+    `Generated by \`packages/zz-core/scripts/build-wordlist.ts\` (spec 003 pipeline). Do not edit. The same data is in \`${report.version}.report.json\`.`,
     "",
     `- Source: ${report.source.url}`,
     `- Source SHA-256: \`${report.source.sha256}\``,
@@ -254,6 +364,7 @@ export function renderMarkdown(report: Report): string {
     "|---|---|---|---|---|---|---|",
     ...filterRows,
     "",
+    ...(report.shapes ? shapeSection(report.shapes) : []),
     "## Size",
     "",
     "| Item | Value |",
@@ -273,20 +384,26 @@ export function renderMarkdown(report: Report): string {
   ].join("\n");
 }
 
-export function runPipeline(sourceText: string): PipelineOutput {
+export function runPipeline(
+  sourceText: string,
+  config: ListConfig = PROTO_V0_CONFIG,
+): PipelineOutput {
   const sha256 = createHash("sha256").update(sourceText).digest("hex");
   if (sha256 !== SOURCE_SHA256) {
     throw new Error(`source SHA-256 is ${sha256}, expected ${SOURCE_SHA256}`);
   }
   const source = readSource(sourceText);
-  const { words, filters, removedWords } = applySteps(source.words);
+  const { words, filters, removedWords, beforeShapes } = applySteps(
+    source.words,
+    config,
+  );
   checkOutputList(words);
   if (words.length < MIN_SIZE) {
     throw new Error(`N is ${words.length}, under ${MIN_SIZE}`);
   }
   const size = words.length;
   const report: Report = {
-    version: VERSION,
+    version: config.version,
     source: {
       url: SOURCE_URL,
       sha256,
@@ -295,6 +412,15 @@ export function runPipeline(sourceText: string): PipelineOutput {
       unique_words: source.words.length,
     },
     blocklist: "not applied",
+    ...(config.shapes
+      ? {
+          shapes: {
+            table: config.shapes.version,
+            status: config.shapes.status,
+            costs: groupCosts(beforeShapes, config.shapes),
+          },
+        }
+      : {}),
     filters,
     final_size: size,
     code_space: size * size,

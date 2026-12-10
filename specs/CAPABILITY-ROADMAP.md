@@ -18,7 +18,7 @@ This roadmap groups fragmented product input into promotable capability bundles.
 | B9 Community / Public Uses | v1.x | QUEUED; v1.1 slice promoted by D-2026-10-10-21 (ADOPTED 2026-10-14) | bounded free/community use cases and policies | weakening abuse/non-enumerability controls |
 | B10 Semantic Profiles | v2 / Contract 2 | SHADOW, blocked by #87 | versioned X1/X2/X3-style semantic profiles, namespaces and dictionaries after canonical resolution | tenant-dependent meaning in contract 1 |
 | B11 Partner Machine API | v2 / Contract 2 | QUEUED | partner auth/contract negotiation and machine resolution | partner route in contract 1 |
-| B12 Advanced Recognition | v2 | RESEARCH | custom zz recognizer and/or VLM hard-case verification behind the evidence boundary | v1 cloud fallback |
+| B12 Advanced Recognition | v2 | RESEARCH; batch-read research pilot ACTIVE by operator direction 2026-12-08 ([PRD](../issues/prd-batch-reader.md), spec 004 Batch read) | custom zz recognizer and/or VLM hard-case verification behind the evidence boundary | v1 cloud fallback |
 | B13 Contextual/Bare Marks | v2+ | RESEARCH | context-assisted interpretation of bare/partial marks with explicit privacy/security model | guessing missing endpoints in v1 |
 | B14 Authorized Actions/Macros | v2+ | SHADOW | authenticated/authorized/confirmed actions referenced by human-readable codes | code-as-authority |
 | B15 ZK / Selective Disclosure | v2+ | SHADOW / RESEARCH | predicate/selective-disclosure proofs subordinate to semantic/resolver authority | proof-system selection before #87/#81 |
