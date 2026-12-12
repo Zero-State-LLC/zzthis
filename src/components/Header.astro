@@ -59,6 +59,7 @@ const dark = images["logo-dark"];
   <nav class="nav__links" id="nav" aria-label="Main">
     {navItems.map((item) => (
       <a
+        class:list={[{ "is-italic": item.italic }]}
         href={url(item.path)}
         aria-current={current === item.key ? "page" : undefined}
       >

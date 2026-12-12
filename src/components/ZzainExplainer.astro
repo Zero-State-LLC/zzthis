@@ -1,0 +1,387 @@
+---
+import { explainer } from "../content/zzain";
+
+// Line icons, 80-unit grid, drawn inline (no third-party requests).
+const icons = {
+  name: '<path d="M12 40 40 12h26v26L38 66Z"/><circle cx="56" cy="23" r="4"/>',
+  space:
+    '<rect x="9" y="13" width="62" height="54" rx="4"/><path d="M9 26h62M23 41l17-8 17 8-17 8ZM23 51l17 8 17-8"/>',
+  owner:
+    '<circle cx="30" cy="23" r="11"/><path d="M10 64v-9c0-15 40-15 40 0v9M50 30l8 9 15-19"/>',
+  agency:
+    '<path d="m10 30 30-15 30 15-30 15ZM10 42l30 15 30-15M10 54l30 15 30-15"/>',
+};
+
+const { terms, result, ai, opening } = explainer;
+---
+
+<ol class="zeq">
+  {terms.map((term) => (
+    <li class="zeq__term">
+      <svg viewBox="0 0 80 80" aria-hidden="true" set:html={icons[term.icon]} />
+      <h3>{term.title}</h3>
+      <p class="zeq__tag">{term.tag}</p>
+      <p>{term.text}</p>
+    </li>
+  ))}
+  <li class="zeq__term zeq__term--result">
+    <svg viewBox="0 0 80 80" aria-hidden="true" set:html={icons.agency} />
+    <h3>{result.title}</h3>
+    <p class="zeq__tag">{result.tag}</p>
+    <p>{result.text}</p>
+  </li>
+</ol>
+<div class="zai">
+  <p class="zai__x">{ai.title}</p>
+  <p>
+    <strong>{ai.lead}</strong>
+    {` ${ai.text}`}
+  </p>
+</div>
+
+<div class="zopen">
+  <h3>{opening.heading}</h3>
+  <p class="zopen__code">
+    <code>
+      <span>zz</span>-{opening.name}-<span>zz</span>
+    </code>
+  </p>
+  <svg
+    class="zopen__rays"
+    viewBox="0 0 1000 60"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path class="zopen__wide" d="M318 4 24 56M682 4 976 56" />
+    <path class="zopen__narrow" d="M190 4 40 56M810 4 960 56" />
+  </svg>
+  <div class="zopen__space">
+    <span class="zopen__wall zopen__wall--start" aria-hidden="true">
+      zz
+    </span>
+    <div class="zopen__inside">
+      <p class="zopen__title">{opening.space}</p>
+      <p class="zopen__sub">{opening.sub}</p>
+      <ul>
+        {opening.participants.map((name) => (
+          <li>{name}</li>
+        ))}
+      </ul>
+    </div>
+    <span class="zopen__wall zopen__wall--end" aria-hidden="true">
+      zz
+    </span>
+  </div>
+</div>
+
+<style>
+  h3 {
+    font-size: var(--text-lg);
+    line-height: 1.15;
+  }
+
+  .zeq {
+    --op: 34px;
+    display: grid;
+    gap: var(--op);
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .zeq__term {
+    position: relative;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: var(--space-3xs) var(--space-sm);
+    align-content: start;
+    padding: var(--space-sm);
+    background: var(--color-panel);
+    border: var(--rule-hair) solid var(--color-rule-strong);
+    border-radius: var(--radius-chip);
+  }
+
+  .zeq__term > * {
+    grid-column: 2;
+  }
+
+  .zeq__term svg {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 52px;
+    height: 52px;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .zeq__term p {
+    font-size: var(--text-sm);
+    color: var(--color-ink-2);
+  }
+
+  .zeq__term .zeq__tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-accent-ink);
+  }
+
+  .zeq__term:not(:last-child)::after {
+    content: "+" / "plus";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--op);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: var(--op);
+    text-align: center;
+    color: var(--color-accent-ink);
+  }
+
+  .zeq__term:nth-last-child(2)::after {
+    content: "=" / "equals";
+  }
+
+  .zeq__term--result {
+    background: var(--color-accent-wash);
+    border: 2px solid var(--color-accent);
+  }
+
+  .zai {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+    padding: var(--space-xs) var(--space-sm);
+    border: var(--rule-hair) solid var(--color-accent);
+    border-radius: var(--radius-chip);
+  }
+
+  .zai p {
+    max-width: none;
+    font-size: var(--text-sm);
+  }
+
+  .zai .zai__x {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-accent-ink);
+  }
+
+  .zopen {
+    width: 100%;
+    max-width: 900px;
+    margin: var(--space-md) auto 0;
+    text-align: center;
+  }
+
+  .zopen p {
+    max-width: none;
+  }
+
+  .zopen__code {
+    margin-block-start: var(--space-sm);
+  }
+
+  .zopen__code code {
+    display: inline-block;
+    padding: var(--space-2xs) var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: clamp(1.0625rem, 2.4vw, 1.5rem);
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--color-panel);
+    border: var(--rule-hair) solid var(--color-rule-strong);
+  }
+
+  .zopen__code span {
+    color: var(--color-accent-ink);
+  }
+
+  .zopen__rays {
+    display: block;
+    width: 100%;
+    height: 44px;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+  }
+
+  .zopen__rays path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .zopen__wide {
+    display: none;
+  }
+
+  .zopen__space {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    overflow: clip;
+    border: var(--rule-hair) dashed var(--color-rule-strong);
+  }
+
+  .zopen__wall {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+  }
+
+  .zopen__inside {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-sm) var(--space-xs);
+    background: var(--color-panel);
+  }
+
+  .zopen__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .zopen__sub {
+    font-size: var(--text-sm);
+    color: var(--color-ink-2);
+  }
+
+  .zopen ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+    margin: var(--space-xs) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .zopen li {
+    padding: var(--space-xs) var(--space-3xs);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    background: var(--color-paper);
+    border: var(--rule-hair) solid var(--color-rule-strong);
+  }
+
+  .zopen li:first-child {
+    color: var(--color-accent-ink);
+    border-color: var(--color-accent);
+  }
+
+  @media (min-width: 48rem) {
+    .zopen__wide {
+      display: inline;
+    }
+
+    .zopen__narrow {
+      display: none;
+    }
+
+    .zopen__space {
+      grid-template-columns: 48px minmax(0, 1fr) 48px;
+    }
+
+    .zopen__wall {
+      font-size: var(--text-lg);
+    }
+
+    .zopen__inside {
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .zopen ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .zeq {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .zeq__term {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xs);
+    }
+
+    .zeq__term > *,
+    .zeq__term svg {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .zeq__term:not(:last-child)::after {
+      inset: 0 auto 0 100%;
+      display: grid;
+      place-items: center;
+      width: var(--op);
+      height: auto;
+    }
+
+    .zai {
+      justify-self: end;
+      margin-inline-start: auto;
+    }
+  }
+
+  /* The marks slide open as the diagram scrolls into view. Without support,
+     or with reduced motion, it simply shows open. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .zopen__wall,
+      .zopen__inside {
+        animation: zopen-start linear both;
+      }
+
+      /* Kept apart from the shorthand: the CSS minifier would merge the
+         timeline into it, which browsers reject. */
+      .zopen__space > * {
+        animation-timeline: view();
+        animation-range: entry 20% cover 35%;
+      }
+
+      .zopen__wall--end {
+        animation-name: zopen-end;
+      }
+
+      .zopen__inside {
+        animation-name: zopen-inside;
+      }
+    }
+  }
+
+  @keyframes zopen-start {
+    from {
+      transform: translateX(calc(50cqi - 100%));
+    }
+  }
+
+  @keyframes zopen-end {
+    from {
+      transform: translateX(calc(100% - 50cqi));
+    }
+  }
+
+  @keyframes zopen-inside {
+    from {
+      clip-path: inset(0 50%);
+    }
+
+    to {
+      clip-path: inset(0 0%);
+    }
+  }
+</style>

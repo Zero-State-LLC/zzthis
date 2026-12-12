@@ -1,0 +1,340 @@
+---
+import architectureTall from "../assets/zzain/architecture-tall.svg?raw";
+import architectureWide from "../assets/zzain/architecture-wide.svg?raw";
+import coordinationTall from "../assets/zzain/coordination-tall.svg?raw";
+import coordinationWide from "../assets/zzain/coordination-wide.svg?raw";
+import evolutionTall from "../assets/zzain/evolution-tall.svg?raw";
+import evolutionWide from "../assets/zzain/evolution-wide.svg?raw";
+import Eyebrow from "../components/Eyebrow.astro";
+import ZzainExplainer from "../components/ZzainExplainer.astro";
+import ZzainFlow from "../components/ZzainFlow.astro";
+import ZzainFigure from "../components/ZzainFigure.astro";
+import ZzainPoints from "../components/ZzainPoints.astro";
+import ZzainTable from "../components/ZzainTable.astro";
+import {
+  applicationsTable,
+  channelTable,
+  coordination,
+  differenceTable,
+  evolution,
+  explainer,
+  buildOnce,
+  governedAi,
+  modularity,
+  how,
+  imperative,
+  uses,
+  vision,
+  zzainArchitecture,
+  zzainHero as hero,
+} from "../content/zzain";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { url } from "../lib/url";
+---
+
+<BaseLayout title="zzAIN | zzThis" description={hero.bridge} current="zzain">
+  <div class="container zzain">
+    <header class="zhero">
+      <div class="zhero__copy">
+        <p class="eyebrow zhero__brand">{hero.eyebrow}</p>
+        <h1>{hero.title}</h1>
+        <p class="zhero__pos">{hero.positioning}</p>
+        <p>
+          {hero.story.before}
+          <code>{hero.story.code}</code>
+          {hero.story.after}
+        </p>
+        <p>{hero.bridge}</p>
+        <a class="btn btn--primary" href={url(hero.action.path)}>
+          {hero.action.label}
+        </a>
+      </div>
+      <figure class="zhero__media">
+        <img
+          src={url(hero.image.src)}
+          width={hero.image.width}
+          height={hero.image.height}
+          alt={hero.image.alt}
+          decoding="async"
+        />
+        <figcaption>{hero.imageLabel}</figcaption>
+      </figure>
+    </header>
+
+    <section class="zimp" aria-labelledby="zimp-heading">
+      <p class="zimp__eyebrow">{imperative.eyebrow}</p>
+      <h2 id="zimp-heading">{imperative.heading}</h2>
+      <p class="zimp__lead">{imperative.lead}</p>
+      <p class="zimp__answer">{imperative.answer}</p>
+      {imperative.text.map((text) => (
+        <p>{text}</p>
+      ))}
+      <p class="zimp__notice">{imperative.notice}</p>
+    </section>
+
+    <section class="section">
+      <Eyebrow index="01" />
+      <h2>{explainer.heading}</h2>
+      <p class="zpurpose">{explainer.tagline}</p>
+      <ZzainExplainer />
+      <div class="zexplain">
+        {explainer.text.map((text) => (
+          <p>{text}</p>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <Eyebrow index="02" />
+      <h2>{evolution.heading}</h2>
+      {evolution.text.map((text) => (
+        <p>{text}</p>
+      ))}
+      <ZzainFigure
+        alt={evolution.figureAlt}
+        wide={evolutionWide}
+        tall={evolutionTall}
+      />
+      <ZzainTable table={channelTable} />
+    </section>
+
+    <section class="section" id="how">
+      <Eyebrow index="03" />
+      <h2>{how.heading}</h2>
+      <ZzainPoints items={how.steps} numbered />
+      <p class="zpurpose">{how.governance.lead}</p>
+      <p>{how.governance.text}</p>
+      <p>{how.hosting}</p>
+      <h3>{how.compareHeading}</h3>
+      <ZzainTable table={differenceTable} />
+    </section>
+
+    <section class="section">
+      <Eyebrow index="04" />
+      <h2>{coordination.heading}</h2>
+      <p>
+        <strong>{coordination.lead}</strong>
+      </p>
+      {coordination.text.map((text) => (
+        <p>{text}</p>
+      ))}
+      <ZzainFigure
+        alt={coordination.figureAlt}
+        wide={coordinationWide}
+        tall={coordinationTall}
+      />
+    </section>
+
+    <section class="section">
+      <Eyebrow index="05" />
+      <h2>{governedAi.heading}</h2>
+      <p>
+        <strong>{governedAi.lead}</strong>
+      </p>
+      {governedAi.text.map((text) => (
+        <p>{text}</p>
+      ))}
+      <ZzainFlow items={governedAi.flow} label={governedAi.flowLabel} />
+    </section>
+
+    <section class="section">
+      <Eyebrow index="06" />
+      <h2>{buildOnce.heading}</h2>
+      {buildOnce.text.map((text) => (
+        <p>{text}</p>
+      ))}
+      <ZzainFlow
+        items={buildOnce.flow}
+        label={buildOnce.flowLabel}
+        listLabel={buildOnce.listLabel}
+      />
+    </section>
+
+    <section class="section">
+      <Eyebrow index="07" />
+      <h2>{zzainArchitecture.heading}</h2>
+      <p class="zpurpose">{modularity.lead}</p>
+      <ZzainFigure
+        alt={zzainArchitecture.figureAlt}
+        wide={architectureWide}
+        tall={architectureTall}
+      />
+      <ZzainPoints items={zzainArchitecture.items} />
+      <h3>{modularity.heading}</h3>
+      <p>{modularity.text}</p>
+      <ZzainPoints items={modularity.items} columns={3} />
+      <p>{modularity.swap}</p>
+    </section>
+
+    <section class="section">
+      <Eyebrow index="08" />
+      <h2>{uses.heading}</h2>
+      <ZzainTable table={applicationsTable} />
+      <p class="zexamples">
+        {uses.examplesLabel}
+        {uses.examples.map((code) => (
+          <code>{code}</code>
+        ))}
+      </p>
+    </section>
+
+    <section class="section">
+      <Eyebrow index="09" />
+      <h2>{vision.heading}</h2>
+      <ZzainPoints items={vision.status} columns={3} />
+      <p class="zsmall">{vision.next}</p>
+      <p>{vision.text}</p>
+      <p class="zpurpose">{vision.purpose}</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .zzain {
+    padding-block-end: var(--space-xl);
+  }
+
+  .zhero {
+    display: grid;
+    gap: var(--space-md);
+    padding-block-start: var(--space-lg);
+  }
+
+  .zhero__copy {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: center;
+    justify-items: start;
+  }
+
+  .zhero__brand {
+    font-size: var(--text-base);
+    text-transform: none;
+    color: var(--color-accent-ink);
+  }
+
+  .zhero__pos {
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--color-accent-ink);
+  }
+
+  .zhero__media {
+    align-self: center;
+    margin: 0;
+  }
+
+  .zhero__media img {
+    width: 100%;
+    height: auto;
+    border: var(--rule-hair) solid var(--color-rule-strong);
+  }
+
+  .zhero__media figcaption {
+    font-size: var(--text-xs);
+    color: var(--color-ink-3);
+  }
+
+  .zzain code {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .zhero code {
+    color: var(--color-accent-ink);
+  }
+
+  #how {
+    scroll-margin-top: var(--nav-h);
+  }
+
+  .zexplain {
+    display: grid;
+    gap: var(--space-sm) var(--space-lg);
+    margin-block-start: var(--space-sm);
+  }
+
+  .zsmall {
+    font-size: var(--text-xs);
+    color: var(--color-ink-3);
+  }
+
+  .zexamples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-sm);
+    max-width: none;
+    font-size: var(--text-xs);
+    color: var(--color-ink-3);
+  }
+
+  .zimp {
+    display: grid;
+    gap: var(--space-sm);
+    margin-block: var(--space-lg) 0;
+    padding: var(--space-md) var(--space-sm);
+    background: var(--color-panel);
+    border: var(--rule-hair) solid var(--color-rule-strong);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-chip);
+  }
+
+  .zimp > * {
+    max-width: 70ch;
+  }
+
+  .zimp__eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-ink);
+  }
+
+  .zimp h2 {
+    font-size: clamp(1.625rem, 3.4vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .zimp__lead {
+    font-size: var(--text-md);
+  }
+
+  .zimp__answer {
+    padding-inline-start: var(--space-sm);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-accent-ink);
+    border-inline-start: 3px solid var(--color-accent);
+  }
+
+  .zimp__notice {
+    font-size: var(--text-xs);
+    color: var(--color-ink-3);
+  }
+
+  .zpurpose {
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--color-accent-ink);
+  }
+
+  @media (min-width: 48rem) {
+    .zimp {
+      padding: var(--space-lg);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .zhero {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-lg);
+    }
+
+    .zexplain {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
