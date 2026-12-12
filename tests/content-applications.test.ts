@@ -173,6 +173,7 @@ describe("applications (spec 3.2 H.7 and 3.4)", () => {
       "Applications",
       "Demo",
       "About",
+      "zzAIN",
       "Contact",
     ]);
     expect(demoTitle).toBe("See zzThis in action.");

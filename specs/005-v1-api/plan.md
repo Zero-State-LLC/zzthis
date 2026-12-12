@@ -33,7 +33,7 @@ npm workspaces, in this order: `packages/*`, `apps/*`, `workers/*`. The web buil
 
 ```
 packages/zz-core/
-  src/grammar.ts            moved here; src/lib/grammar.ts re-exports it
+  src/grammar.ts            moved here; the site imports it directly
   src/classify.ts           G1 word, field, confirm, near-words
   src/checkword.ts          spec 003 verify
   src/issuer.ts             spec 003 draw, rejection sampling

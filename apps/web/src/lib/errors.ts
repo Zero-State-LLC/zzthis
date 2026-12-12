@@ -1,4 +1,4 @@
-import { ApiFailure, Offline, SignedOut } from "./api.ts";
+import { ApiFailure, Offline, SignedOut, type ErrorCode } from "./api.ts";
 import type { StringKey } from "./strings.ts";
 
 // Where the failure happened, because design/UX.md Errors maps one error
@@ -19,6 +19,8 @@ function resolveMessage(failure: ApiFailure): StringKey {
   return "error.unavailable";
 }
 
+// Keys are checked against the contract's error codes (OpenAPI Error), so a
+// code the contract renames or drops fails the typecheck here.
 const BY_CODE: Partial<Record<string, StringKey>> = {
   "reroll-cap": "minted.reroll_cap",
   "scope-unavailable": "create.unavailable",
@@ -29,7 +31,7 @@ const BY_CODE: Partial<Record<string, StringKey>> = {
   "not-found": "resolve.not_found",
   "rate-limited": "resolve.rate_limited",
   unauthorized: "common.sign_in_needed",
-};
+} satisfies Partial<Record<ErrorCode, StringKey>>;
 
 // A 400 malformed or a 500 on a write stores nothing; the fields keep what
 // the person typed (spec 005 Web session, Write errors).

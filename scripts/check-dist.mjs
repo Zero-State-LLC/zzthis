@@ -17,6 +17,7 @@ const REQUIRED = [
   "about/index.html",
   "contact/index.html",
   "demo/index.html",
+  "zzain/index.html",
 ];
 // Q62 [DANNY 2026-10-03, revised]: no em dash anywhere in rendered copy.
 // The hero uses a spaced hyphen. There is no exception.

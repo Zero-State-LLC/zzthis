@@ -29,9 +29,11 @@ const { person } = Astro.props;
     <div>
       <h3 class="person__name">{person.name}</h3>
       <p class="person__role">{person.role}</p>
+      {person.tagline && <p class="person__tagline">{person.tagline}</p>}
     </div>
   </div>
   {person.bio && <p class="person__bio">{person.bio}</p>}
+  {person.bioMore && <p class="person__bio">{person.bioMore}</p>}
   {person.profileUrl && (
     <a
       class="person__link"

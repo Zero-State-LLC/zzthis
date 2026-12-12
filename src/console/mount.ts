@@ -1,7 +1,7 @@
 import { consoleCopy, parsedStatus } from "../content/console";
 import { b4Line, flowBCopy } from "../content/demo";
 import { mockCodes, type MockCode } from "../content/demo";
-import { formatCode } from "../lib/grammar";
+import { formatCode } from "@zzthis/zz-core/grammar";
 import {
   lookupCode,
   readCandidate,
