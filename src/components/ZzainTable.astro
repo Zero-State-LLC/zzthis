@@ -1,0 +1,118 @@
+---
+import type { ZzainTable } from "../content/zzain";
+
+interface Props {
+  table: ZzainTable;
+}
+
+const { table } = Astro.props;
+const isCode = (text: string) => /^zz-\S+-zz$/.test(text);
+---
+
+<table class="ztable">
+  <caption class="visually-hidden">{table.caption}</caption>
+  <thead>
+    <tr>
+      {table.columns.map((column) =>
+        column === "" ? <td /> : <th scope="col">{column}</th>,
+      )}
+    </tr>
+  </thead>
+  <tbody>
+    {table.rows.map(([label, ...cells]) => (
+      <tr>
+        <th scope="row">{label}</th>
+        {cells.map((cell, index) => (
+          <td data-label={table.columns[index + 1]}>
+            {isCode(cell) ? <code>{cell}</code> : cell}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .ztable {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr,
+  tbody th,
+  tbody td {
+    display: block;
+  }
+
+  tbody tr {
+    padding-block: var(--space-sm);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  th {
+    font-weight: 600;
+    text-align: start;
+  }
+
+  tbody td {
+    margin-block-start: var(--space-2xs);
+    color: var(--color-ink-2);
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-accent-ink);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 48rem) {
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      display: table-row;
+    }
+
+    thead th {
+      color: var(--color-accent-ink);
+    }
+
+    thead th,
+    thead td,
+    tbody th,
+    tbody td {
+      display: table-cell;
+      padding: var(--space-xs) var(--space-md) var(--space-xs) 0;
+      vertical-align: top;
+      border-top: var(--rule-hair) solid var(--color-rule);
+    }
+
+    thead th,
+    thead td {
+      border-top: 0;
+    }
+
+    tbody th {
+      width: 20%;
+    }
+
+    tbody td {
+      width: 40%;
+    }
+
+    tbody td::before {
+      content: none;
+    }
+  }
+</style>

@@ -2,7 +2,9 @@ export interface Person {
   name: string;
   role: string;
   initials?: string;
+  tagline?: string;
   bio?: string;
+  bioMore?: string;
   profileUrl?: string;
   photo?: { src: string; width: number; height: number };
 }
@@ -28,7 +30,7 @@ export interface Origin {
 export const founderOrigin: Origin = {
   heading: "Founder origin",
   // [MICHAEL 2026-10-22] Middle of the 2001 section reordered, exact wording.
-  text: "I “invent” business models. If you’ve ever paid at the DMV with a card or used Gmail’s inbox tabs, thank me. ;) · In 1992–93, I pitched New York City and initiated a pilot for possibly the world’s first electronic card payment authorizations by municipal agencies for motor-vehicle fines and fees. One barrier was that the card networks’ rules prohibited charging card payers fees different from those for cash or check payments. In 1995, the NYC DMV began accepting cards, and in 1996, the first E-ZPass tolling began in New York State. · In 2001, I had read about the first major wave of email spam and recognized that email had become a critical asynchronous communication channel and learned that targeted direct marketing drove a significant share of the economy: 8% to 9% of US GDP (Direct Marketing Association). I filed a patent application while I was barely familiar with technology or email; I could hardly tell POP from SMTP. My proposed solution was to tag emails and sort them into dedicated tabs (Priority, Ads, Bills, etc.). The application, “Methods and systems for electronic mail, internet target and direct marketing, and electronic mail banner,” was published in 2003 and has been cited by 158 patent applications, the majority from leading tech and Fortune companies. Gmail introduced its tabs in 2013. · My business experience includes 25 years in real estate, including federal GSA RFPs. I was awarded two office-space lease contracts, one of them a fixed 10-year lease worth over $9 million (2006). I have also worked in a variety of small businesses: eateries, supermarkets, merchant credit cards, finance, and direct marketing. · I’ve been in Silicon Valley’s tech startup space “24/7”: in and around blockchain since 2013, and in AI since 2023, averaging 10 to 30+ prompts a day across 2 to 5 AIs. A driver of my business models is discovering and purposefully enabling the unity of deterministic blockchain with probabilistic AI, to target today’s great problematic gaps and to solve for the emerging next-phase civilizational opportunities.",
+  text: "I “invent” business models. If you’ve ever paid at the DMV with a card or used Gmail’s inbox tabs, thank me. ;) · In 1992–93, I pitched New York City and initiated a pilot for possibly the world’s first electronic card payment authorizations by municipal agencies for motor-vehicle fines and fees. One barrier was that the card networks’ rules prohibited charging card payers fees different from those for cash or check payments. In 1995, the NYC DMV began accepting cards. · In 2001, I had read about the first major wave of email spam and recognized that email had become a critical asynchronous communication channel and learned that targeted direct marketing drove a significant share of the economy: 8% to 9% of US GDP (Direct Marketing Association). I filed a patent application while I was barely familiar with technology or email; I could hardly tell POP from SMTP. My proposed solution was to tag emails and sort them into dedicated tabs (Priority, Ads, Bills, etc.). The application, “Methods and systems for electronic mail, internet target and direct marketing, and electronic mail banner,” was published in 2002 and has been cited by 158 patent applications, the majority from leading tech and Fortune companies. Gmail introduced its tabs in 2013. · My business experience includes 25 years in real estate, including federal GSA RFPs. I was awarded two office-space lease contracts, one of them a fixed 10-year lease worth over $9 million (2006). I have also worked in a variety of small businesses: eateries, supermarkets, merchant credit cards, finance, and direct marketing. · I’ve been in Silicon Valley’s tech startup space “24/7”: in and around blockchain since 2013, and in AI since 2023, averaging 10 to 30+ prompts a day across 2 to 5 AIs. A driver of my business models is discovering and purposefully enabling the unity of deterministic blockchain with probabilistic AI, to target today’s great problematic gaps and to solve for the emerging next-phase civilizational opportunities.",
 };
 
 // [MICHAEL 2026-10-15] Title: "business models" (plural).
@@ -43,9 +45,58 @@ export const founder: Founder = {
     width: 440,
     height: 440,
   },
-  bio: "Michael invents business models. In 1992–93 he pitched New York City and initiated a pilot for possibly the world’s first electronic card payment authorizations by municipal or state agencies for motor-vehicle fines and fees; the NYC DMV began accepting cards in 1995, and E-ZPass tolling began in New York State in 1996. In 2001 he filed a patent application describing tagging emails and sorting them into dedicated tabs (Priority, Ads, and Bills), 12 years before Gmail introduced its tabs; it has been cited by 158 patent applications, the majority from leading tech and Fortune companies. His 25 years in real estate include two federal GSA lease awards, one a fixed 10-year lease worth over $9 million. He has worked in blockchain since 2013 and AI since 2023.",
+  bio: "Michael invents business models. In 1992–93 he pitched New York City and initiated a pilot for possibly the world’s first electronic card payment authorizations by municipal or state agencies for motor-vehicle fines and fees; the NYC DMV began accepting cards in 1995. In 2002, his patent application was published (“Methods and systems for electronic mail, internet target and direct marketing, and electronic mail banner”) describing tagging emails and sorting them into dedicated tabs (Priority, Ads, and Bills), some 10 years before Gmail introduced its tabs; it has been cited by 158 patent applications, the majority from leading tech and Fortune companies. His 25 years in real estate include two federal GSA lease awards, one a fixed 10-year lease worth over $9 million.",
+  // [MICHAEL 2026-12-08] Tagline, study paragraph and founderStory as given;
+  // the E-ZPass mention is removed here and in founderOrigin.
+  tagline:
+    "Architecting for unity, with blockchain and AI as the common denominators and force multipliers of new business models.",
+  bioMore:
+    "In addition to his other studies, he has devoted an estimated 20,000 hours to studying blockchain since 2013 and AI since 2023 through a discovery process of “deconstructing and decomposing,” increasingly focusing on their symbiotic convergence as a civilizational force multiplier.",
   profileUrl: "https://www.linkedin.com/in/unitynow",
 };
+
+export const founderStory = {
+  diagram: {
+    goal: {
+      label: "The mission",
+      title: "Unity",
+      text: "Common ground without loss of independence",
+    },
+    sides: ["Centralized world", "Decentralized world"],
+    space: {
+      title: "Unity Space",
+      label: "New business models",
+      text: "Commerce · Collaboration · Cooperation",
+    },
+    baseLabel: "The common denominators",
+    base: [
+      { title: "Blockchain", text: "Attestation · Witnessing · Consensus" },
+      {
+        title: "AI",
+        text: "Intelligence · Discovery · Coordination",
+        note: "Temporal force multiplier",
+      },
+    ],
+  },
+  sections: [
+    {
+      heading: "Architecting for Unity",
+      text: [
+        "His new business models seek to foster unity across disparate systems and polarities, particularly the centralized and decentralized systems and worlds, by creating common ground for commerce and collaboration. He believes the fullest potential of blockchain and AI may be realized through their symbiotic union.",
+        "Like oil and water, these disparate systems do not readily mix. His strategy is to create a “Unity Space” and enable a “Unity Consensus,” together serving as an emulsifier that enables and fosters cooperation and collaboration.",
+        "This philosophy finds a practical expression in zzAIN's independently addressable zz-agencies, where separately governed people, AIs and systems can collaborate toward a common purpose.",
+      ],
+    },
+    {
+      heading: "The Origin of zzThis",
+      text: [
+        "A friend asked, “Mike, you got stamp?” Of course, we all have stamps. But where...",
+        "The initial exploration sought to enable people to mark proof of postage payment on a letter or parcel and determine its weight and handling requirements, using only a pen as the physical tool, with no printer, label or scale required.",
+        "The concept has since evolved into a new naming and identification solution and, with zzAIN, a means of empowering individuals, employees, authorized AI agents and organizations to initiate and direct agencies, from the edges or from the top down.",
+      ],
+    },
+  ],
+} as const;
 
 // 2026-10-06 website reconciliation: Michael's advisor roster/order is adopted
 // while the approved Adam headshot and bio now present on main are retained.
