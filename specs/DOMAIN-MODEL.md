@@ -18,6 +18,10 @@ Status: current V1 model plus reserved future terms. Deepened 2026-10-10 with st
 | org_id | The interim tenant key on accounts and grants, set by the operator (D-2026-10-10-22) | The Organization entity, which replaces it in contract 2 (RM-080) |
 | Creator reference | The optional Resolve field `creator`: an opaque HMAC of the owner's account id under the HMAC key derived from `ZZ_DATA_KEY`, label `creator`; the same owner gives the same value on every public code; null for private records (RM-112) | The account id, which it never reveals; rotating `ZZ_DATA_KEY` changes every value |
 | Device lists | Hidden codes, blocked creators, and Saved codes kept by zzThat on the device (RM-101, RM-115) | Server data: none of them is ever sent to the server |
+| Batch read | Reading every code in one photo at once (B12 research pilot, `issues/prd-batch-reader.md`) | The v1 capture, where the person picks one candidate (spec 004 US1) |
+| Packing list | The codes a delivery should contain, checked off by a batch read | A resolver lookup; nothing is sent to the server |
+| Rebuilt word | A word the reader could not see, filled in from the other two through the check word; always needs a tap | A corrected word, where most letters were read |
+| AFK / HITL ticket | A backlog ticket an agent can finish alone / one that waits for a named person (`docs/agents/README.md`) | A capability bundle state |
 
 ## V1 entities (OBSERVED)
 
