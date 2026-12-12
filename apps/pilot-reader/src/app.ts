@@ -37,7 +37,8 @@ import {
 export interface Sample {
   readonly id: string;
   readonly title: string;
-  readonly photo: string;
+  // one photo, or a sweep read in turn into one checklist
+  readonly photos: readonly string[];
   readonly list: readonly { readonly code: string; readonly item: string }[];
 }
 
@@ -433,7 +434,8 @@ export function startApp(
       if (state.busy) return;
       clear();
       setList(sampleList(s), `Sample: ${s.title.toLowerCase()}`);
-      await scan(s.photo, s.title);
+      for (const [k, src] of s.photos.entries())
+        await scan(src, s.photos.length > 1 ? `${s.title} ${k + 1}` : s.title);
     };
     $("samples").append(
       el("button", { type: "button", textContent: s.title, onclick: start }),

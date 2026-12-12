@@ -15,41 +15,58 @@ const body = /<body>([\s\S]*)<\/body>/.exec(markup)?.[1] ?? "";
 // Three codes on the list; the photo shows two of them and one more.
 const codes = issueDemoCodes(4, 7, ["WATER", "RATIONS", "BATTERY", "TARP"]);
 const listed = codes.slice(0, 3);
-const onPhoto = [codes[0], codes[1], codes[3]] as ListedCode[];
+const at = (...k: number[]) => k.map((i) => codes[i]) as ListedCode[];
+const list = listed.map((c) => ({ code: c.canonical, item: c.label }));
 const sample: Sample = {
   id: "test",
   title: "Test shelf",
-  photo: "data:,",
-  list: listed.map((c) => ({ code: c.canonical, item: c.label })),
+  photos: ["data:,shelf"],
+  list,
+};
+// Two photos of one pallet: code 1 is on both.
+const sweep: Sample = {
+  id: "sweep",
+  title: "Test sweep",
+  photos: ["data:,left", "data:,right"],
+  list,
 };
 
 // Tesseract TSV: one line of words per code.
-const tsv = onPhoto
-  .flatMap((c, l) =>
-    ["zz", ...c.words, "zz"].map(
-      (t, i) =>
-        `5\t1\t1\t1\t${l + 1}\t${i + 1}\t${40 + i * 70}\t${40 + l * 80}\t60\t24\t92\t${t}`,
-    ),
-  )
-  .join("\n");
+const tsv = (shown: readonly ListedCode[]) =>
+  shown
+    .flatMap((c, l) =>
+      ["zz", ...c.words, "zz"].map(
+        (t, i) =>
+          `5\t1\t1\t1\t${l + 1}\t${i + 1}\t${40 + i * 70}\t${40 + l * 80}\t60\t24\t92\t${t}`,
+      ),
+    )
+    .join("\n");
+const PHOTOS: Record<string, string> = {
+  "data:,shelf": tsv(at(0, 1, 3)),
+  "data:,left": tsv(at(0, 1)),
+  "data:,right": tsv(at(1, 3)),
+};
 
 function standIn() {
-  const seen = { copied: "", psm: [] as number[] };
+  const seen = { copied: "", psm: [] as number[], photos: [] as string[] };
   const browser: Browser = {
     engine: () => ({
       init: async () => undefined,
       mode: () => "worker",
       ocr: async (_g, _w, _h, psm) => {
         seen.psm.push(psm);
-        return psm === 11 ? tsv : "";
+        return psm === 11 ? (PHOTOS[seen.photos.at(-1) ?? ""] ?? "") : "";
       },
     }),
-    photo: async () => ({
-      g: new Uint8Array(400 * 300).fill(255),
-      w: 400,
-      h: 300,
-      canvas: document.createElement("canvas"),
-    }),
+    photo: async (src) => {
+      seen.photos.push(String(src));
+      return {
+        g: new Uint8Array(400 * 300).fill(255),
+        w: 400,
+        h: 300,
+        canvas: document.createElement("canvas"),
+      };
+    },
     copy: async (text) => {
       seen.copied = text;
     },
@@ -114,6 +131,28 @@ describe("pilot page wiring", () => {
       [`"${codes[3]?.canonical}"`, '""', '"unlisted"'],
     ]);
     expect(text("copyNote")).toBe("Copied.");
+  }, 30_000);
+
+  it("reads a sweep's photos in turn and counts each code once", async () => {
+    const { seen, browser } = standIn();
+    startApp(document, [sample, sweep], browser);
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>("#samples button");
+    buttons[1]?.click();
+    await until(() => document.querySelectorAll("#thumbs button").length === 2);
+    await until(() => text("passlog").startsWith("Done in"));
+    expect(seen.photos).toEqual(["data:,left", "data:,right"]);
+    expect(text("listTitle")).toBe("Sample: test sweep · 3 lines");
+    expect(tiles()).toEqual([
+      "2found",
+      "0need a tap",
+      "1missing",
+      "1not on list",
+    ]);
+    const labels = [...document.querySelectorAll("#thumbs button")].map((b) =>
+      b.getAttribute("aria-label"),
+    );
+    expect(labels).toEqual(["Photo 1: Test sweep 1", "Photo 2: Test sweep 2"]);
   }, 30_000);
 
   it("takes a typed list and names the lines it left out", () => {

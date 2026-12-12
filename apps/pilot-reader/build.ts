@@ -20,7 +20,7 @@ const result = await build({
 const js = result.outputFiles[0]!.text.replace(/<\/script/gi, "<\\/script");
 
 interface SampleFile {
-  photo: string;
+  photos: string[];
 }
 const samplesDir = join(here, "samples");
 const samples = (
@@ -29,7 +29,10 @@ const samples = (
   ) as SampleFile[]
 ).map((s) => ({
   ...s,
-  photo: `data:image/jpeg;base64,${readFileSync(join(samplesDir, s.photo)).toString("base64")}`,
+  photos: s.photos.map(
+    (p) =>
+      `data:image/jpeg;base64,${readFileSync(join(samplesDir, p)).toString("base64")}`,
+  ),
 }));
 
 const page = readFileSync(join(here, "src/page.html"), "utf8")

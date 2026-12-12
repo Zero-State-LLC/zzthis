@@ -37,7 +37,7 @@ describe("built page", () => {
       )?.[1] ?? "[]";
     const samples = JSON.parse(json) as {
       title: string;
-      photo: string;
+      photos: string[];
       list: { code: string }[];
     }[];
     expect(samples.map((s) => s.title)).toEqual([
@@ -45,9 +45,13 @@ describe("built page", () => {
       "Stenciled cartons",
       "Marker-style lettering",
       "Far shot, poor light",
+      "Pallet sweep, three photos",
     ]);
+    expect(samples.at(-1)?.photos).toHaveLength(3);
     for (const s of samples) {
-      expect(s.photo.startsWith("data:image/jpeg;base64,")).toBe(true);
+      expect(s.photos.length).toBeGreaterThan(0);
+      for (const p of s.photos)
+        expect(p.startsWith("data:image/jpeg;base64,")).toBe(true);
       for (const e of s.list) expect(parseListedCode(e.code).ok).toBe(true);
     }
   });

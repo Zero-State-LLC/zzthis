@@ -133,41 +133,76 @@ def scene(codes, kind, rnd, hard):
         r, c = divmod(i, cols)
         x0, y0 = mx + c * cw + rnd.randint(4, 30), my + r * ch + rnd.randint(4, 30)
         bw, bh = cw - rnd.randint(30, 70), ch - rnd.randint(30, 70)
-        canvas[y0:y0 + bh, x0:x0 + bw] = cardboard(bw, bh, rnd)
-        scale = (0.75 if hard else 1.15) * rnd.uniform(0.85, 1.1)
-        item = rnd.choice(ITEMS)
-        if kind == "printed":
-            lab = np.array(printed_label(code, item, rnd, scale))
-            ang = rnd.uniform(-6, 6) if hard else rnd.uniform(-3, 3)
-            lab = rotate_rgb(lab, ang, (0, 0, 0))
-            lh, lw = lab.shape[:2]
-            if lw > bw - 10:
-                k = (bw - 10) / lw
-                lab = cv2.resize(lab, (int(lw * k), int(lh * k)), interpolation=cv2.INTER_AREA)
-                lh, lw = lab.shape[:2]
-            px = x0 + rnd.randint(5, max(6, bw - lw - 5))
-            py = y0 + rnd.randint(5, max(6, bh - lh - 5))
-            region = canvas[py:py + lh, px:px + lw]
-            alpha = (lab.sum(axis=2) > 0)[..., None]
-            region[:] = np.where(alpha, lab, region)
-            box = [px, py, px + lw, py + lh]
-        else:
-            mask = np.array(stencil_text(code, rnd, scale) if kind == "stencil" else marker_text(code, rnd, scale)).astype(np.float32) / 255
-            mask = rotate_gray(mask, rnd.uniform(-4, 4))
-            mh, mw = mask.shape
-            if mw > bw - 10:
-                k = (bw - 10) / mw
-                mask = cv2.resize(mask, (int(mw * k), int(mh * k)), interpolation=cv2.INTER_AREA)
-                mh, mw = mask.shape
-            px = x0 + rnd.randint(5, max(6, bw - mw - 5))
-            py = y0 + rnd.randint(5, max(6, bh - mh - 5))
-            ink = np.array((20, 20, 25) if kind == "stencil" else (15, 25, 90), np.float32)
-            region = canvas[py:py + mh, px:px + mw].astype(np.float32)
-            region = region * (1 - mask[..., None] * 0.92) + ink * mask[..., None] * 0.92
-            canvas[py:py + mh, px:px + mw] = region.astype(np.uint8)
-            box = [px, py, px + mw, py + mh]
+        item, box = carton(canvas, code, kind, rnd, (x0, y0, bw, bh), hard)
         truth.append({"code": code, "item": item, "box": box})
     return photo_effects(canvas, rnd, hard, truth)
+
+
+def carton(canvas, code, kind, rnd, cell, hard):
+    """Draw one carton with its code at (x0, y0), bw by bh; return item and label box."""
+    x0, y0, bw, bh = cell
+    canvas[y0:y0 + bh, x0:x0 + bw] = cardboard(bw, bh, rnd)
+    scale = (0.75 if hard else 1.15) * rnd.uniform(0.85, 1.1)
+    item = rnd.choice(ITEMS)
+    if kind == "printed":
+        lab = np.array(printed_label(code, item, rnd, scale))
+        ang = rnd.uniform(-6, 6) if hard else rnd.uniform(-3, 3)
+        lab = rotate_rgb(lab, ang, (0, 0, 0))
+        lh, lw = lab.shape[:2]
+        if lw > bw - 10:
+            k = (bw - 10) / lw
+            lab = cv2.resize(lab, (int(lw * k), int(lh * k)), interpolation=cv2.INTER_AREA)
+            lh, lw = lab.shape[:2]
+        px = x0 + rnd.randint(5, max(6, bw - lw - 5))
+        py = y0 + rnd.randint(5, max(6, bh - lh - 5))
+        region = canvas[py:py + lh, px:px + lw]
+        alpha = (lab.sum(axis=2) > 0)[..., None]
+        region[:] = np.where(alpha, lab, region)
+        box = [px, py, px + lw, py + lh]
+    else:
+        mask = np.array(stencil_text(code, rnd, scale) if kind == "stencil" else marker_text(code, rnd, scale)).astype(np.float32) / 255
+        mask = rotate_gray(mask, rnd.uniform(-4, 4))
+        mh, mw = mask.shape
+        if mw > bw - 10:
+            k = (bw - 10) / mw
+            mask = cv2.resize(mask, (int(mw * k), int(mh * k)), interpolation=cv2.INTER_AREA)
+            mh, mw = mask.shape
+        px = x0 + rnd.randint(5, max(6, bw - mw - 5))
+        py = y0 + rnd.randint(5, max(6, bh - mh - 5))
+        ink = np.array((20, 20, 25) if kind == "stencil" else (15, 25, 90), np.float32)
+        region = canvas[py:py + mh, px:px + mw].astype(np.float32)
+        region = region * (1 - mask[..., None] * 0.92) + ink * mask[..., None] * 0.92
+        canvas[py:py + mh, px:px + mw] = region.astype(np.uint8)
+        box = [px, py, px + mw, py + mh]
+    return item, box
+
+
+def sweep(codes, rnd):
+    """One pallet face, 4 cartons by 3, photographed three times: the left three
+    columns, the right three, and the whole face from further back. Each photo
+    frames whole columns, so no label is cut; truth is per photo."""
+    kinds = ["printed", "stencil", "marker"]
+    cols, rows, cw, ch = 4, 3, 860, 645
+    W, H = cols * cw, rows * ch
+    face = np.full((H, W, 3), (70, 75, 80), np.uint8)
+    cartons = []
+    for i, code in enumerate(codes):
+        r, c = divmod(i, cols)
+        cell = (c * cw + rnd.randint(4, 30), r * ch + rnd.randint(4, 30), cw - rnd.randint(30, 70), ch - rnd.randint(30, 70))
+        item, box = carton(face, code, kinds[i % 3], rnd, cell, False)
+        cartons.append({"code": code, "item": item, "box": box, "col": c})
+    shots = []
+    for first, last in ((0, 2), (1, 3), (0, 3)):
+        x0, x1 = first * cw, (last + 1) * cw
+        mx, my = int((x1 - x0) * 0.08), int(H * 0.08)  # room for the tilt
+        img = np.full((H + 2 * my, x1 - x0 + 2 * mx, 3), (70, 75, 80), np.uint8)
+        img[my:my + H, mx:mx + x1 - x0] = face[:, x0:x1]
+        truth = [
+            {"code": t["code"], "item": t["item"], "box": [t["box"][0] - x0 + mx, t["box"][1] + my, t["box"][2] - x0 + mx, t["box"][3] + my]}
+            for t in cartons if first <= t["col"] <= last
+        ]
+        shots.append(photo_effects(img, rnd, False, truth))
+    return shots
 
 
 def rotate_rgb(img, ang, border):
@@ -236,6 +271,18 @@ def main():
             listed = [t["code"] for t in truth[1:]] + codes[k:k + 2]
             k += 2
             scenes.append({"name": name, "kind": kind, "hard": hard, "truth": truth, "packing_list": listed})
+    # pallet sweeps: three photos of one pallet face, one packing list
+    for n in range(2):
+        pallet = codes[k:k + 12]
+        k += 12
+        listed = pallet[1:] + codes[k:k + 2]
+        k += 2
+        for side, (img, truth) in zip("abc", sweep(pallet, rnd)):
+            name = f"sweep-{n + 1:02d}-{side}"
+            cv2.imwrite(str(out / f"{name}.png"), img)
+            gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+            Image.fromarray(gray).save(out / f"{name}.pgm")
+            scenes.append({"name": name, "kind": "sweep", "hard": False, "sweep": f"sweep-{n + 1:02d}", "truth": truth, "packing_list": listed})
     json.dump(scenes, open(out / "scenes.json", "w"), indent=1)
     with open(out / "truth.csv", "w", newline="") as f:
         rows = csv.writer(f)

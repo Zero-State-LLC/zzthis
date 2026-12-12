@@ -2,7 +2,7 @@
   {
     "id": "printed-02",
     "title": "Printed labels",
-    "photo": "printed-02.jpg",
+    "photos": ["printed-02.jpg"],
     "list": [
       {
         "code": "zz-ferret-deputize-surname-zz",
@@ -38,7 +38,7 @@
   {
     "id": "stencil-03",
     "title": "Stenciled cartons",
-    "photo": "stencil-03.jpg",
+    "photos": ["stencil-03.jpg"],
     "list": [
       {
         "code": "zz-shun-unflawed-underarm-zz",
@@ -74,7 +74,7 @@
   {
     "id": "marker-02",
     "title": "Marker-style lettering",
-    "photo": "marker-02.jpg",
+    "photos": ["marker-02.jpg"],
     "list": [
       {
         "code": "zz-pleading-antelope-slurp-zz",
@@ -110,7 +110,7 @@
   {
     "id": "printed-hard-03",
     "title": "Far shot, poor light",
-    "photo": "printed-hard-03.jpg",
+    "photos": ["printed-hard-03.jpg"],
     "list": [
       {
         "code": "zz-ability-motivate-surgical-zz",
@@ -163,6 +163,66 @@
       {
         "code": "zz-tarot-premiere-outmatch-zz",
         "item": "CHEMLIGHTS, BOX"
+      }
+    ],
+    "onPhoto": 12
+  },
+  {
+    "id": "sweep-01",
+    "title": "Pallet sweep, three photos",
+    "photos": ["sweep-01-a.jpg", "sweep-01-b.jpg", "sweep-01-c.jpg"],
+    "list": [
+      {
+        "code": "zz-emcee-protegee-lustrous-zz",
+        "item": "ROPE, 100 FT"
+      },
+      {
+        "code": "zz-walnut-outbreak-unfunded-zz",
+        "item": "WATER, 24 BTL"
+      },
+      {
+        "code": "zz-baggage-embassy-shale-zz",
+        "item": "ROPE, 100 FT"
+      },
+      {
+        "code": "zz-grafted-cascade-sheet-zz",
+        "item": "OIL, ENGINE 1QT"
+      },
+      {
+        "code": "zz-crunchy-unbutton-vanity-zz",
+        "item": "TARP, 12X16"
+      },
+      {
+        "code": "zz-confront-submerge-sublime-zz",
+        "item": "GLOVES, WORK"
+      },
+      {
+        "code": "zz-penalty-kisser-reliably-zz",
+        "item": "SANDBAGS, BALE"
+      },
+      {
+        "code": "zz-mustang-portable-jersey-zz",
+        "item": "TAPE, DUCT"
+      },
+      {
+        "code": "zz-cinnamon-pencil-almost-zz",
+        "item": "LIGHT STICKS"
+      },
+      {
+        "code": "zz-rascal-anemia-outrage-zz",
+        "item": "TENT STAKES"
+      },
+      {
+        "code": "zz-identify-erupt-reverend-zz",
+        "item": "WATER, 24 BTL"
+      },
+      {
+        "code": "zz-tadpole-camisole-pancreas-zz",
+        "item": "CHEMLIGHTS, BOX"
+      },
+      {
+        "code": "zz-gullible-yoyo-monogamy-zz",
+        "item": "GENERATOR FILTER"
       }
     ],
     "onPhoto": 12
