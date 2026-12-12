@@ -1,5 +1,5 @@
-// FR-018 and FR-019 on the Workers Cache API. The policy is the one
-// tests/edgeCache.test.ts states (spec 005 T025).
+// FR-018 and FR-019 on the Workers Cache API. This file is the one
+// implementation of the policy; test/cache.test.ts states it (spec 005 T025).
 
 export const PUBLIC_CACHE_CONTROL =
   "public, max-age=60, stale-while-revalidate=300";

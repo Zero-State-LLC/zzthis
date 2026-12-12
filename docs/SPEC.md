@@ -183,7 +183,7 @@ After the person confirms `coper` as written, `zz-coper-lantern-sky-zz` is a fie
 7. Check each part (G4) and the part count (G5).
 8. Return the canonical form: `zz-` plus the parts joined by single hyphens plus `-zz`. The canonical form of a bare mark is `zz` [MICHAEL 2026-10-02 #33].
 
-Steps 1, 2, 4, and 6 name exact character sets so the TypeScript, Swift, and Kotlin parsers agree (D-2026-10-04-10, decided 2026-10-05). `src/lib/grammar.ts` follows them since spec 005 T035, which moved the G9 rows that waited for it into the table below. Input that is only whitespace fails with `empty` even when it is longer than 256 code units, because `empty` comes first in the G6 order; any other input over the guard fails with `too-long` before mapping.
+Steps 1, 2, 4, and 6 name exact character sets so the TypeScript, Swift, and Kotlin parsers agree (D-2026-10-04-10, decided 2026-10-05). The TypeScript parser (`packages/zz-core/src/grammar.ts`, formerly `src/lib/grammar.ts`) follows them since spec 005 T035, which moved the G9 rows that waited for it into the table below. Input that is only whitespace fails with `empty` even when it is longer than 256 code units, because `empty` comes first in the G6 order; any other input over the guard fails with `too-long` before mapping.
 
 **G3. Markers**
 
@@ -482,7 +482,7 @@ Danny accepted direction B, with `docs/redesign-2026-10-03/b-resolver-v1/` as th
 | 9 | More applications | H.7 |
 | 10 | About teaser and contact action | H.8, H.9 |
 
-The Home console calls the v1 grammar in `src/lib/grammar.ts` (Section 2.2a, 001 T029) and `src/lib/resolver.ts` against the existing mock records. Exact match only (issue #12). Input that contains a letter outside A–Z (for example `zz-구리-등불-하늘-zz`) shows the non-error note in H.1c, ahead of the grammar's `unsupported-script` result [DANNY 2026-10-03]. It is not `aria-invalid` and it is not error-styled. Camera and voice on Home are simulated: no `getUserMedia`, no network, no storage. Reduced motion removes the scan and the view transition.
+The Home console calls the v1 grammar in `packages/zz-core` (Section 2.2a, 001 T029) and `src/lib/resolver.ts` against the existing mock records. Exact match only (issue #12). Input that contains a letter outside A–Z (for example `zz-구리-등불-하늘-zz`) shows the non-error note in H.1c, ahead of the grammar's `unsupported-script` result [DANNY 2026-10-03]. It is not `aria-invalid` and it is not error-styled. Camera and voice on Home are simulated: no `getUserMedia`, no network, no storage. Reduced motion removes the scan and the view transition.
 
 **About order:** H1 and intro beside the contact card; current explorations; founder card (same headshot size as the advisors); advisors; Hacker Dojo (below advisors, no logo, one paragraph); codes written by hand; location and next action.
 

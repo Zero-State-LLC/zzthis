@@ -1,7 +1,11 @@
 ---
 // Edit record (spec 005 Web client, /edit/?id=<code id>).
+import openapi from "../../../../../workers/api/src/generated/openapi.json";
 import App from "../../layouts/App.astro";
 import { t } from "../../lib/strings.ts";
+
+// Field limits come from the contract (EverydayRecord), not a second copy.
+const limits = openapi.components.schemas.EverydayRecord.properties;
 ---
 
 <App title={t("detail.edit")} current="codes">
@@ -15,12 +19,17 @@ import { t } from "../../lib/strings.ts";
   </section>
   <form id="edit-form" class="record-form" hidden novalidate>
     <label for="edit-title">{t("create.title_label")}</label>
-    <input id="edit-title" name="title" maxlength="120" autocomplete="off" />
+    <input
+      id="edit-title"
+      name="title"
+      maxlength={limits.title.maxLength}
+      autocomplete="off"
+    />
     <label for="edit-body">{t("create.body_label")}</label>
     <textarea
       id="edit-body"
       name="body"
-      maxlength="4000"
+      maxlength={limits.body.maxLength}
       rows="6"
       aria-describedby="edit-hint"
     ></textarea>

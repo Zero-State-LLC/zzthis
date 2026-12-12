@@ -30,7 +30,7 @@ async function cached(canonical: string): Promise<boolean> {
   return (await caches.default.match(cacheKey(canonical))) !== undefined;
 }
 
-describe("edge cache (FR-018, FR-019, tests/edgeCache.test.ts policy)", () => {
+describe("edge cache policy (FR-018, FR-019, T025)", () => {
   it("keys the canonical form, percent-encoded once, on the internal origin", () => {
     expect(cacheKey("zz-kathy-lost-cat-zz")).toBe(
       "https://cache.zzthis.internal/v1/resolve/zz-kathy-lost-cat-zz",
@@ -166,6 +166,20 @@ describe("edge cache (FR-018, FR-019, tests/edgeCache.test.ts policy)", () => {
     expect(await cached(unknown)).toBe(false);
     expect((await resolve(w, "zz-copper-lantern-maple-zz")).status).toBe(400);
     expect(await cached("zz-copper-lantern-maple-zz")).toBe(false);
+  });
+
+  it("stores nothing for a rate-limited resolve", async () => {
+    const w = await makeWorld();
+    const alice = await signIn(w);
+    const code = await mint(w, alice.access);
+    const unknown = fixture7Codes().find((c) => c !== code.canonical) as string;
+    for (let i = 0; i < 60; i += 1) {
+      expect((await resolve(w, unknown)).status).toBe(404);
+    }
+    const limited = await resolve(w, code.canonical);
+    expect(limited.status).toBe(429);
+    expect(limited.headers.get("Cache-Control")).toBe("no-store");
+    expect(await cached(code.canonical)).toBe(false);
   });
 
   it("skips the cache for any request that carries Authorization", async () => {

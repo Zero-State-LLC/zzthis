@@ -8,10 +8,13 @@ import {
 } from "../src/grammar.ts";
 import { pick, seeded } from "./random.ts";
 
-// Rows beyond vectors.json that the site's tests also hold, plus the spec
-// 003 US3 property tests: idempotence, invariance, and linear time.
+// Rows beyond vectors.json, plus the spec 003 US3 property tests:
+// idempotence, invariance, and linear time. The grammar's tests live here
+// only; the site's copy of these rows moved here with the grammar.
 
 const extraFailures: readonly { input: string; reason: ParseFailure }[] = [
+  { input: "  ", reason: "empty" },
+  { input: "x".repeat(257), reason: "too-long" },
   { input: "zz-a@b@c-zz", reason: "misplaced-at" },
   { input: "zz-hello-x@y-zz", reason: "misplaced-at" },
   { input: "zz-1.2-@smith-zz", reason: "misplaced-at" },
@@ -100,8 +103,26 @@ describe("parseCode beyond the vectors", () => {
   }
 
   it("returns a name's qualifiers", () => {
-    const parsed = parseCode("zz-vitalik.eth-wallet-zz");
-    expect(parsed.ok && parsed.qualifiers).toEqual(["wallet"]);
+    expect(parseCode("zz-vitalik.eth-wallet-zz")).toMatchObject({
+      ok: true,
+      kind: "name",
+      canonical: "zz-vitalik.eth-wallet-zz",
+      qualifiers: ["wallet"],
+    });
+    expect(parseCode("zz-vitalik.eth-zz")).toMatchObject({
+      ok: true,
+      qualifiers: [],
+    });
+  });
+
+  it("reads a mixed-case handle and a qualifier after a touching @", () => {
+    expect(parseCode("zz@ AgentSmith neo zz")).toMatchObject({
+      ok: true,
+      kind: "handle",
+      canonical: "zz-@agentsmith-neo-zz",
+      handle: "@agentsmith",
+      qualifiers: ["neo"],
+    });
   });
 
   it("records circled and dash variants", () => {
