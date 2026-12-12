@@ -1,0 +1,19 @@
+{
+  "name": "@zzthis/pilot-reader",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node build.ts && vitest run --coverage"
+  },
+  "dependencies": {
+    "@zzthis/zz-core": "0.1.0",
+    "@zzthis/zz-reader": "0.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
