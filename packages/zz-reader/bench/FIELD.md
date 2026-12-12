@@ -10,6 +10,10 @@ has to type.
 node bench/fieldkit.ts plan --out kit --stations 24 --per 3 --seed 1
 ```
 
+To test the list that will be frozen, add
+`--wordlist ../zz-core/wordlists/candidates/prod-v1-rc1.txt` here and to the
+`truth` and `run.ts` steps below.
+
 This writes `kit/stations.csv` (the plan), `kit/list.csv` (a packing list of
 every kit code) and `kit/sheets.html` (one card per station; print it). Keep
 the seed: the same seed rebuilds the same codes.

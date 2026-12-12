@@ -49,6 +49,15 @@ and light, printable sheets, a packing list) and turns photos named after
 their station (`S07-1.jpg`) into `truth.csv` for `--photos`. The protocol is
 in [FIELD.md](FIELD.md).
 
+## Other wordlists
+
+`--wordlist <list.txt>` on `fieldkit.ts`, `run.ts` and `codes.ts` (fourth
+argument) issues and reads codes on another list, such as the release
+candidate `../zz-core/wordlists/candidates/prod-v1-rc1.txt`. The default is
+`proto-v0`. `node bench/listcheck.ts <list.txt> ...` compares lists: size,
+word lengths, code length, number and radio words, and word pairs the reader
+could mistake for each other.
+
 ## Results
 
 2026-12-08. Tesseract 5.3.4 (Leptonica 1.82), Ubuntu's `eng.traineddata`

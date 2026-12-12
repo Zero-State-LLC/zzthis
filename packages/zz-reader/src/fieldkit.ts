@@ -1,6 +1,12 @@
 // The field handwriting kit (ticket 010): stations for writers to mark and
 // photograph, and the bench's truth CSV worked out from the photo names.
-import { issueDemoCodes, parseListedCode, type ListedCode } from "./codes.ts";
+import type { Wordlist } from "@zzthis/zz-core/wordlist";
+import {
+  issueDemoCodes,
+  parseListedCode,
+  PROTO_V0,
+  type ListedCode,
+} from "./codes.ts";
 
 export const SURFACES = ["tape", "cardboard", "painted metal", "wood crate"];
 export const TOOLS = ["marker", "paint pen", "stencil", "chalk"];
@@ -27,6 +33,7 @@ export function planKit(
   stations: number,
   perStation: number,
   seed: number,
+  list: Wordlist = PROTO_V0,
 ): Station[] {
   if (stations < MIN_STATIONS)
     throw new RangeError(`a kit needs at least ${MIN_STATIONS} stations`);
@@ -45,7 +52,7 @@ export function planKit(
   const labels = plan.flatMap((p) =>
     Array<string>(perStation).fill(`${p.id} ${p.surface}`),
   );
-  const codes = issueDemoCodes(stations * perStation, seed, labels);
+  const codes = issueDemoCodes(stations * perStation, seed, labels, list);
   return plan.map((p, i) => ({
     ...p,
     codes: codes.slice(i * perStation, (i + 1) * perStation),
@@ -64,14 +71,19 @@ export function stationsCsv(kit: readonly Station[]): string {
   return [STATION_HEAD, ...rows].join("\n");
 }
 
-export function parseStations(text: string): Station[] {
+export function parseStations(
+  text: string,
+  list: Wordlist = PROTO_V0,
+): Station[] {
   const kit = new Map<string, Station & { codes: ListedCode[] }>();
   text.split(/\r?\n/).forEach((line, i) => {
     if (i === 0 || !line.trim()) return;
     const cells = line.split(",").map((c) => c.trim());
     const [id, code, surface, tool, light] = cells as Row;
     const parsed =
-      cells.length === 5 ? parseListedCode(code, `${id} ${surface}`) : null;
+      cells.length === 5
+        ? parseListedCode(code, `${id} ${surface}`, list)
+        : null;
     if (!parsed?.ok)
       throw new Error(`stations.csv line ${i + 1} is not a station row`);
     const s = kit.get(id) ?? { id, surface, tool, light, codes: [] };

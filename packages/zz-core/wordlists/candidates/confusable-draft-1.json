@@ -1,0 +1,15 @@
+{
+  "version": "confusable-draft-1",
+  "status": "DRAFT for Michael to edit and approve; not confusable-v1 (D-2026-10-13-07)",
+  "splits": { "rn": "m", "cl": "d", "vv": "w" },
+  "groups": [
+    ["i", "l"],
+    ["c", "e"],
+    ["u", "v"],
+    ["n", "h"],
+    ["g", "q"],
+    ["f", "t"],
+    ["a", "o"]
+  ],
+  "evidence": "The batch reader's OCR lookalike costs (packages/zz-reader/src/ocrDistance.ts), taking the cheapest pairs without chaining them into one large group. Lowercase forms lead; uppercase and stencil forms (O D Q, I L, B and 8, S and 5, Z and 2) are the open question for Michael, because Army marking is mostly capitals."
+}

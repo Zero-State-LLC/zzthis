@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { parseListedCode, wordlistFromText } from "../src/codes.ts";
 import {
   LIGHTS,
   listCsv,
@@ -122,5 +125,35 @@ describe("truthFromPhotos", () => {
     expect(r.unmatched).toEqual(["S99-1.jpg", "IMG_0412.jpg"]);
     expect(r.unphotographed).toHaveLength(15);
     expect(r.unphotographed).not.toContain("S10");
+  });
+});
+
+describe("a kit on another wordlist", () => {
+  const rc = wordlistFromText(
+    "prod-v1-rc1",
+    readFileSync(
+      join(
+        import.meta.dirname,
+        "../../zz-core/wordlists/candidates/prod-v1-rc1.txt",
+      ),
+      "utf8",
+    ),
+  );
+
+  it("reads a list file in index order", () => {
+    expect(rc.version).toBe("prod-v1-rc1");
+    expect(rc.words.length).toBeGreaterThanOrEqual(1000);
+    expect(rc.index.get(rc.words[5]!)).toBe(5);
+    expect(wordlistFromText("t", "aim\r\nbat\n").words).toEqual(["aim", "bat"]);
+  });
+
+  it("issues the kit's codes from that list and reads them back with it", () => {
+    const kit = planKit(16, 2, 3, rc);
+    const codes = kit.flatMap((s) => s.codes);
+    for (const c of codes) {
+      for (const w of c.words) expect(rc.index.has(w)).toBe(true);
+      expect(parseListedCode(c.canonical, "", rc).ok).toBe(true);
+    }
+    expect(parseStations(stationsCsv(kit), rc)).toEqual(kit);
   });
 });
