@@ -14,13 +14,19 @@ const { diagram, sections } = founderStory;
     ↑
   </p>
   <div class="unity__row">
-    <p class="unity__side">{diagram.sides[0]}</p>
+    <div class="unity__side">
+      <p>{diagram.sides[0].title}</p>
+      <p class="unity__label">{diagram.sides[0].note}</p>
+    </div>
     <div class="unity__space">
       <p class="unity__title">{diagram.space.title}</p>
       <p class="unity__label">{diagram.space.label}</p>
       <p>{diagram.space.text}</p>
     </div>
-    <p class="unity__side">{diagram.sides[1]}</p>
+    <div class="unity__side">
+      <p>{diagram.sides[1].title}</p>
+      <p class="unity__label">{diagram.sides[1].note}</p>
+    </div>
   </div>
   <p class="unity__op" aria-hidden="true">
     ↑

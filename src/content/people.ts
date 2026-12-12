@@ -4,7 +4,7 @@ export interface Person {
   initials?: string;
   tagline?: string;
   bio?: string;
-  bioMore?: string;
+  bioMore?: string | readonly string[];
   profileUrl?: string;
   photo?: { src: string; width: number; height: number };
 }
@@ -45,13 +45,16 @@ export const founder: Founder = {
     width: 440,
     height: 440,
   },
-  bio: "Michael invents business models. In 1992–93 he pitched New York City and initiated a pilot for possibly the world’s first electronic card payment authorizations by municipal or state agencies for motor-vehicle fines and fees; the NYC DMV began accepting cards in 1995. In 2002, his patent application was published (“Methods and systems for electronic mail, internet target and direct marketing, and electronic mail banner”) describing tagging emails and sorting them into dedicated tabs (Priority, Ads, and Bills), some 10 years before Gmail introduced its tabs; it has been cited by 158 patent applications, the majority from leading tech and Fortune companies. His 25 years in real estate include two federal GSA lease awards, one a fixed 10-year lease worth over $9 million.",
+  bio: "Michael invents business models. In 1992–93 he pitched New York City and initiated a pilot for possibly the world’s first electronic card payment authorizations by municipal or state agencies for motor-vehicle fines and fees; the NYC DMV began accepting cards in 1995. In 2002, his patent application was published (“Methods and systems for electronic mail, internet target and direct marketing, and electronic mail banner”) describing tagging emails and sorting them into dedicated tabs (Priority, Ads, and Bills), some 10 years before Gmail introduced its tabs; it has been cited by 158 patent applications, the majority from leading tech and Fortune companies. His 25 years in real estate include two federal GSA lease awards, one a fixed 10-year lease for over $9 million.",
   // [MICHAEL 2026-12-08] Tagline, study paragraph and founderStory as given;
   // the E-ZPass mention is removed here and in founderOrigin.
   tagline:
     "Architecting for unity, with blockchain and AI as the common denominators and force multipliers of new business models.",
-  bioMore:
-    "In addition to his other studies, he has devoted an estimated 20,000 hours to studying blockchain since 2013 and AI since 2023 through a discovery process of “deconstructing and decomposing,” increasingly focusing on their symbiotic convergence as a civilizational force multiplier.",
+  // [MICHAEL 2026-12-11] Breadth and method, without the hours estimate.
+  bioMore: [
+    "His broader activities and studies encompass finance, economics, philosophy, technology, startups, ventures and distressed assets. He draws upon first-principles exploration, pattern recognition and the synthesis of insights across these disciplines.",
+    "He has been active in the blockchain space since 2013 and in AI since 2023, continually uncovering their distinctive capabilities and complementary strengths through a process of “deconstructing and decomposing,” with increasing focus on their symbiotic convergence as a civilizational force multiplier.",
+  ],
   profileUrl: "https://www.linkedin.com/in/unitynow",
 };
 
@@ -62,10 +65,15 @@ export const founderStory = {
       title: "Unity",
       text: "Common ground without loss of independence",
     },
-    sides: ["Centralized world", "Decentralized world"],
+    // [MICHAEL 2026-12-11] Decentralized on the left (over Blockchain),
+    // centralized on the right (over AI), with the oil-and-water metaphor.
+    sides: [
+      { title: "Decentralized world", note: "(Oil)" },
+      { title: "Centralized world", note: "(Water)" },
+    ],
     space: {
       title: "Unity Space",
-      label: "New business models",
+      label: "New Emulsifier Models",
       text: "Commerce · Collaboration · Cooperation",
     },
     baseLabel: "The common denominators",
@@ -91,7 +99,7 @@ export const founderStory = {
       heading: "The Origin of zzThis",
       text: [
         "A friend asked, “Mike, you got stamp?” Of course, we all have stamps. But where...",
-        "The initial exploration sought to enable people to mark proof of postage payment on a letter or parcel and determine its weight and handling requirements, using only a pen as the physical tool, with no printer, label or scale required.",
+        "The initial exploration sought to enable people to mark proof of postage payment on a letter or parcel using words that are easy to write, say and remember, and to determine its weight and handling requirements, with only a pen as the physical tool, requiring no printer, label or scale.",
         "The concept has since evolved into a new naming and identification solution and, with zzAIN, a means of empowering individuals, employees, authorized AI agents and organizations to initiate and direct agencies, from the edges or from the top down.",
       ],
     },
