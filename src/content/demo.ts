@@ -1,4 +1,4 @@
-import type { ParseFailure } from "../lib/grammar";
+import type { ParseFailure } from "@zzthis/zz-core/grammar";
 import type { ImageId } from "./images";
 
 export interface MockField {

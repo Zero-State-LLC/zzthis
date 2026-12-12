@@ -4,7 +4,7 @@ import {
   type FlowAStepId,
   type HandlingOption,
 } from "../content/demo";
-import type { ParseFailure } from "../lib/grammar";
+import type { ParseFailure } from "@zzthis/zz-core/grammar";
 import { resolve } from "../lib/resolver";
 
 export interface FlowAState {

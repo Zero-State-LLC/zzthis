@@ -49,4 +49,4 @@ scripts/          check-dist.mjs, security-scan.sh, check-agents-md.sh
 ## Risks
 
 - The demo resolver mock taught a "did you mean" pattern that the real resolver must never use (constitution III). Removed by T010; `scripts/check-dist.mjs` now fails the build if the phrase returns.
-- The demo grammar parser (`src/lib/grammar.ts`) is demo-only and INFERRED. It must not become the product grammar without spec 003.
+- The demo and the Home console import the product grammar from `packages/zz-core` (spec 003; 001 T029; spec 005 T026). The site keeps no parser of its own.

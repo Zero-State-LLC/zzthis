@@ -9,6 +9,7 @@ export type OwnerRecord = Schemas["OwnerRecord"];
 export type Resolved = Schemas["Resolve"];
 export type Account = Schemas["Account"];
 export type ReportReason = Schemas["ReportRequest"]["reason"];
+export type ErrorCode = Schemas["Error"]["error"];
 type TokenResponse = Schemas["TokenResponse"];
 
 // A refresh starts this long before the access token expires.

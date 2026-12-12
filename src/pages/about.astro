@@ -1,4 +1,5 @@
 ---
+import FounderStory from "../components/FounderStory.astro";
 import PersonCard from "../components/PersonCard.astro";
 import { aboutPage, hackerDojo, mailto, prototypes } from "../content/contact";
 import { images } from "../content/images";
@@ -107,6 +108,7 @@ const handwrittenSet = [
         <PersonCard person={founder} />
       </li>
     </ul>
+    <FounderStory />
   </section>
 
   <section class="block" aria-labelledby="advisors-title">
