@@ -84,6 +84,8 @@ IDEA -> SHADOW/RESEARCH/QUEUED -> READY -> ACTIVE -> QUALIFIED -> SHIPPED
 
 Only the operator may promote a bundle to ACTIVE or change a release outcome after it is append-closed.
 
+Since 2026-12-08 the operator may promote by direction in an agent session: the agent writes a PRD in `issues/` that quotes the direction and names the bundle, and that PRD's scope is ACTIVE for its AFK tickets. A research pilot promoted this way stays a pilot (not SHIPPED) until its HITL tickets close.
+
 ## Required bundle record
 
 Every bundle records:

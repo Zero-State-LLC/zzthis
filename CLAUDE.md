@@ -1,2 +1,2 @@
 Read and follow AGENTS.md; it is the canonical contract.
-For a non-trivial change, read the active intent.md before editing. If none exists, draft intent.md and wait for human accept.
+Work AFK tickets in issues/ one at a time (ralph/prompt.md) without waiting for approval. Stop at HITL tickets.

@@ -122,3 +122,9 @@ Source: Michael's 2026-10-13 changes (`intent/2026-10-13-michael-about-aaron-fou
 | public/images/people/arshi-chadha.webp | removed | Michael's 2026-11-11 changes | Arshi Chadha is removed from the site, with her headshot [MICHAEL 2026-11-11]. |
 | public/images/people/badri-rajendran.webp | headshot | Badri Rajendran's headshot, supplied by Michael 2026-11-11 | Headshot, Badri Rajendran, 400 by 400, WebP. |
 | public/images/people/nicolas-falliere.webp | headshot | Nicolas Falliere's headshot, supplied by Michael 2026-11-11 | Headshot, Nicolas Falliere, 400 by 400, WebP. |
+
+## Added 2026-12-07 (zzAIN page)
+
+| path | status | source | notes |
+|---|---|---|---|
+| public/images/zzain/generator-repair.webp | concept | Supplied by Michael 2026-12-08 | 1600 by 752. zz-generator-12-zz on the generator plate, zz-repair-generator-zz on the tablet. zzAIN hero. |
